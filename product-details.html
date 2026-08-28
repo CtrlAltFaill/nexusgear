@@ -1,0 +1,1423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Product Details | NEXUS GEAR</title>
+  <meta name="description" content="View dynamic technical specs, pricing, and ratings of this premium esports gaming accessory at NEXUS GEAR.">
+  
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* Details Page Premium Additions */
+    .product-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .gallery-main-wrapper {
+      position: relative;
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      aspect-ratio: 1 / 1;
+      width: 100%;
+      box-sizing: border-box;
+      cursor: zoom-in;
+      overflow: hidden;
+      box-shadow: 0 4px 12px rgba(10, 10, 12, 0.04);
+      transition: border-color var(--transition-normal);
+    }
+    .gallery-main-wrapper:hover {
+      border-color: rgba(255, 30, 39, 0.2);
+    }
+    #gallery-main-img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .gallery-lens {
+      position: absolute;
+      border: none;
+      width: 100px;
+      height: 100px;
+      background-color: transparent;
+      cursor: crosshair;
+      display: none;
+      pointer-events: none;
+      border-radius: 50%;
+    }
+    .gallery-zoom-viewport {
+      position: absolute;
+      top: 0;
+      left: 105%;
+      width: 380px;
+      height: 380px;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      background-color: #FFF;
+      background-repeat: no-repeat;
+      display: none;
+      z-index: 10;
+      box-shadow: 0 8px 24px rgba(10, 10, 12, 0.15);
+    }
+    .gallery-thumbnails {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+    }
+    .thumb-card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: border-color var(--transition-normal), transform var(--transition-normal);
+    }
+    .thumb-card:hover {
+      border-color: var(--border-medium);
+      transform: translateY(-2px);
+    }
+    .thumb-card.active {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 1px var(--color-primary);
+    }
+    .thumb-card img {
+      max-width: 100%;
+      max-height: 100%;
+      object-fit: contain;
+    }
+
+    /* Product Meta Badge Strip */
+    .product-meta-badges {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+    .meta-item {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+    }
+    .meta-separator {
+      opacity: 0.3;
+    }
+
+    /* Pricing Section */
+    .pricing-card {
+      background-color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(10, 10, 12, 0.04);
+    }
+    .price-after {
+      font-size: 36px;
+      font-weight: 900;
+      color: var(--color-primary);
+      letter-spacing: -0.02em;
+    }
+    .price-before {
+      font-size: 20px;
+      color: var(--text-muted);
+      text-decoration: line-through;
+      margin-left: 12px;
+    }
+    .badge-discount {
+      background-color: rgba(255, 30, 39, 0.1);
+      color: var(--color-primary);
+      font-size: 11px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .text-savings {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--color-accent-green);
+    }
+
+    /* Trust Grid */
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-bottom: 32px;
+      border-bottom: 1px solid var(--border-light);
+      padding-bottom: 24px;
+    }
+    .trust-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .trust-item svg {
+      color: var(--color-primary);
+    }
+
+    /* Cushion and Purchase Actions */
+    .purchase-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .quantity-controls-premium {
+      display: flex;
+      align-items: center;
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      height: 56px;
+      padding: 4px;
+    }
+    .qty-btn-premium {
+      background: none;
+      border: none;
+      color: var(--text-main);
+      width: 48px;
+      height: 48px;
+      font-size: 20px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 8px;
+      transition: background-color var(--transition-normal);
+    }
+    .qty-btn-premium:hover {
+      background-color: var(--border-light);
+    }
+    .qty-val-premium {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--text-main);
+      padding: 0 16px;
+      min-width: 24px;
+      text-align: center;
+    }
+    .btn-purchase-add {
+      flex: 1;
+      height: 56px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(255, 30, 39, 0.2);
+      transition: transform var(--transition-normal), box-shadow var(--transition-normal), background-color var(--transition-normal);
+    }
+    .btn-purchase-add:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(255, 30, 39, 0.35);
+    }
+    .btn-purchase-buy {
+      height: 56px;
+      font-size: 15px;
+      font-weight: 800;
+      border-radius: 12px;
+      background-color: var(--color-secondary);
+      color: #FFFFFF;
+      border: 1px solid var(--border-light);
+      transition: transform var(--transition-normal), background-color var(--transition-normal);
+    }
+    .btn-purchase-buy:hover {
+      transform: translateY(-2px);
+      background-color: var(--bg-subtle);
+    }
+
+    /* Product Tabs Styling */
+    .tabs-wrapper {
+      margin-top: 64px;
+      border-top: 1px solid var(--border-light);
+      padding-top: 48px;
+    }
+    .tabs-header {
+      display: flex;
+      border-bottom: 2px solid var(--border-light);
+      gap: 32px;
+      margin-bottom: 32px;
+      overflow-x: auto;
+    }
+    .tab-btn {
+      font-family: var(--font-primary);
+      font-size: 15px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      padding: 16px 0;
+      border: none;
+      background: none;
+      cursor: pointer;
+      position: relative;
+      transition: color var(--transition-normal);
+      white-space: nowrap;
+    }
+    .tab-btn:hover, .tab-btn.active {
+      color: var(--color-primary);
+    }
+    .tab-btn.active::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      right: 0;
+      height: 3px;
+      background-color: var(--color-primary);
+      border-radius: var(--radius-pill);
+    }
+    .tab-panel {
+      display: none;
+      animation: fadeInTab 0.3s ease;
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: 14.5px;
+    }
+    .tab-panel.active {
+      display: block;
+    }
+    @keyframes fadeInTab {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Specs Tab Cards */
+    .specs-grid-container {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 16px;
+    }
+    .spec-card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 18px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .spec-card-title {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--color-primary);
+    }
+    .spec-card-val {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* Reviews Summary Row */
+    .reviews-summary {
+      display: grid;
+      grid-template-columns: 1fr 1.5fr;
+      gap: 48px;
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 32px;
+      margin-bottom: 40px;
+      align-items: center;
+    }
+    .summary-left {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      border-right: 1px solid var(--border-light);
+      padding-right: 48px;
+    }
+    .overall-num {
+      font-size: 54px;
+      font-weight: 900;
+      color: var(--text-main);
+      line-height: 1;
+    }
+    .overall-label {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      margin-bottom: 8px;
+    }
+    .reviews-count {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+    .summary-right {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .rating-bar-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .rating-bar-row span:first-child {
+      min-width: 24px;
+    }
+    .rating-bar-row span:last-child {
+      min-width: 32px;
+      text-align: right;
+    }
+    .rating-bar-track {
+      flex: 1;
+      height: 8px;
+      background-color: var(--border-light);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .rating-bar-fill {
+      height: 100%;
+      background-color: var(--color-accent-gold);
+      border-radius: 4px;
+    }
+    .review-card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 24px;
+      margin-bottom: 16px;
+    }
+    .review-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+    }
+    .reviewer-avatar {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: var(--color-primary);
+      color: #FFFFFF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 14px;
+    }
+    .badge-verified {
+      background-color: rgba(30, 255, 150, 0.1);
+      color: var(--color-accent-green);
+      font-size: 10px;
+      font-weight: 800;
+      padding: 2px 6px;
+      border-radius: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .review-date {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .review-text {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+
+    /* Why You'll Love It Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 16px;
+      margin-top: 64px;
+      margin-bottom: 64px;
+    }
+    .feature-card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 24px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      transition: transform var(--transition-normal), border-color var(--transition-normal);
+    }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--color-primary);
+    }
+    .feature-card svg {
+      color: var(--color-primary);
+    }
+    .feature-card-title {
+      font-size: 13px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+    .feature-card-desc {
+      font-size: 12px;
+      color: var(--text-muted);
+      line-height: 1.5;
+    }
+
+    /* Sticky Purchase Bar */
+    .sticky-purchase-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background-color: var(--bg-subtle);
+      border-top: 1px solid var(--border-light);
+      padding: 12px 0;
+      z-index: 99;
+      transform: translateY(100%);
+      transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.4);
+    }
+    .sticky-purchase-bar.open {
+      transform: translateY(0);
+    }
+    .sticky-bar-content {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .sticky-prod-info {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+    .sticky-prod-img {
+      width: 48px;
+      height: 48px;
+      object-fit: contain;
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 8px;
+      padding: 4px;
+    }
+    .sticky-prod-name {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+    .sticky-prod-price {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--color-primary);
+      margin-left: 8px;
+    }
+    .sticky-actions {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background-color: rgba(10, 10, 12, 0.95);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .lightbox-modal.open {
+      display: flex;
+      opacity: 1;
+    }
+    .lightbox-content {
+      max-width: 90%;
+      max-height: 90%;
+      object-fit: contain;
+      border-radius: 12px;
+    }
+    .lightbox-close {
+      position: absolute;
+      top: 24px;
+      right: 24px;
+      background: none;
+      border: none;
+      color: #FFFFFF;
+      font-size: 32px;
+      cursor: pointer;
+      transition: color var(--transition-fast);
+    }
+    .lightbox-close:hover {
+      color: var(--color-primary);
+    }
+
+    /* Victory Promo Banner */
+    .promo-victory-banner {
+      background: linear-gradient(90deg, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.6) 45%, rgba(10, 10, 12, 0) 80%), url('images/promotional_volcanic_banner.jpg') center/cover no-repeat;
+      border-radius: 16px;
+      border: 1px solid var(--border-dark);
+      padding: 64px 48px;
+      margin-top: 64px;
+      margin-bottom: 64px;
+      display: flex;
+      align-items: center;
+    }
+    .promo-victory-content {
+      max-width: 500px;
+    }
+    .promo-victory-title {
+      font-size: 36px;
+      font-weight: 900;
+      color: #FFFFFF;
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+    .promo-victory-desc {
+      font-size: 15px;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 24px;
+      line-height: 1.6;
+    }
+
+    /* Cushions option style overrides */
+    .cushion-opt-btn {
+      background: var(--card-bg-light);
+      color: var(--text-muted);
+      border: 1px solid var(--border-light);
+      padding: 10px 18px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all var(--transition-normal);
+    }
+    .cushion-opt-btn:hover {
+      border-color: var(--border-medium);
+      color: var(--text-main);
+    }
+    .cushion-opt-btn.active {
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      border-color: var(--color-primary);
+    }
+
+    /* Info card list style */
+    .info-bullet-card {
+      background: var(--card-bg-light);
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      padding: 20px;
+      margin-top: 24px;
+    }
+    .info-bullet-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 8px 0;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .info-bullet-row:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+    .info-bullet-row svg {
+      color: var(--color-primary);
+    }
+
+    @media (max-width: 768px) {
+      .specs-grid-container {
+        grid-template-columns: 1fr;
+      }
+      .reviews-summary {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+      .summary-left {
+        border-right: none;
+        padding-right: 0;
+        border-bottom: 1px solid var(--border-light);
+        padding-bottom: 24px;
+      }
+      .features-grid {
+        grid-template-columns: 1fr;
+      }
+      .sticky-purchase-bar {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>🚀 FREE EXPRESS SHIPPING ON ORDERS OVER $99 | USE CODE: NEXUS2026</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html" style="color: var(--text-white-muted);">Login / Register</a>
+        <a href="contact.html" style="color: var(--text-white-muted);">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      
+      <a href="index.html" class="brand-logo" title="NEXUS GEAR Homepage">
+        <div class="brand-icon">N</div>
+        <div class="brand-text">
+          <div class="brand-name">NEXUS <span>GEAR</span></div>
+          <div class="brand-tagline">Play Beyond Limits</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="categories.html" class="nav-link">Categories</a></div>
+        <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+        <div class="nav-item"><a href="account.html" class="nav-link">Account</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn" onclick="openDrawer('search-modal')" title="Search Products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('wishlist-drawer')" title="View Wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-badge">2</span>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('cart-drawer')" title="View Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-count" id="cart-badge">1</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- PRODUCT SPECIFICS MAIN CONTENT -->
+  <main class="container" style="margin-top: 40px; margin-bottom: 64px;">
+    
+    <nav class="breadcrumb" style="font-size: 13px; font-weight: 700;">
+      <a href="index.html">HOME</a>
+      <span style="margin: 0 8px; opacity: 0.5;">›</span>
+      <a href="shop.html">SHOP</a>
+      <span style="margin: 0 8px; opacity: 0.5;">›</span>
+      <a href="shop.html" id="crumb-category-name">GAMING GEAR</a>
+      <span style="margin: 0 8px; opacity: 0.5;">›</span>
+      <span style="color: var(--color-primary);" id="crumb-product-name">Quantum Sound Headset</span>
+    </nav>
+
+    <!-- DETAILED VIEWPORT -->
+    <div style="display: grid; grid-template-columns: 1.2fr 1.05fr; gap: 48px; margin-bottom: 48px; margin-top: 24px;">
+      
+      <!-- GALLERY COL -->
+      <div class="product-gallery">
+        <div class="gallery-main-wrapper" id="main-image-container" onclick="openLightbox()">
+          <img src="" id="gallery-main-img" alt="Product Image">
+          <div class="gallery-lens" id="zoom-lens"></div>
+          <div class="gallery-zoom-viewport" id="zoom-viewport"></div>
+        </div>
+        
+        <div class="gallery-thumbnails">
+          <div class="thumb-card active" onclick="selectThumb(0, 'none')"><img src="" id="thumb-img-0"></div>
+          <div class="thumb-card" onclick="selectThumb(1, 'scale(1.28)')"><img src="" id="thumb-img-1" style="transform: scale(1.28);"></div>
+          <div class="thumb-card" onclick="selectThumb(2, 'rotate(-12deg) scale(0.92)')"><img src="" id="thumb-img-2" style="transform: rotate(-12deg) scale(0.92);"></div>
+          <div class="thumb-card" onclick="selectThumb(3, 'scaleX(-1)')"><img src="" id="thumb-img-3" style="transform: scaleX(-1);"></div>
+          <div class="thumb-card" onclick="selectThumb(4, 'hue-rotate(90deg)')"><img src="" id="thumb-img-4" style="filter: hue-rotate(90deg);"></div>
+        </div>
+      </div>
+
+      <!-- SPECS COL -->
+      <div>
+        <div style="display: flex; gap: 8px; margin-bottom: 12px;">
+          <span style="background-color: var(--color-accent-green); color:#FFF; font-size:10px; font-weight:800; padding:4px 8px; border-radius:4px; text-transform: uppercase;">IN STOCK</span>
+          <span id="badge-top-discount" style="background-color: var(--color-primary-light); color: var(--color-primary); font-size:10px; font-weight:800; padding:4px 8px; border-radius:4px; text-transform: uppercase;">SAVE 25% OFF</span>
+        </div>
+
+        <h1 class="h1" id="product-title" style="font-size: 36px; line-height: 1.2; margin-bottom: 12px; font-weight: 800; color: var(--text-main);">Quantum Sound Wireless Gaming Headset</h1>
+        
+        <!-- PRODUCT INFO STRIP -->
+        <div class="product-meta-badges">
+          <div class="meta-item">
+            <span class="stars" style="color: var(--color-accent-gold); font-size: 16px;">★★★★★</span>
+            <span style="font-weight: 800; color: var(--text-main); font-size: 13.5px;" id="val-rating">4.9</span>
+            <span style="color: var(--text-muted);" id="val-reviews-count">(210 Reviews)</span>
+          </div>
+        </div>
+
+        <!-- PRICING ROW (CLEAN TYPOGRAPHY, NO BOX) -->
+        <div style="display: flex; align-items: baseline; gap: 16px; margin-bottom: 24px; margin-top: 8px;">
+          <span id="product-price" class="price-after" style="font-size: 32px; font-weight: 900; color: var(--color-primary); letter-spacing: -0.02em;">$149.99</span>
+          <span id="product-old-price" class="price-before" style="font-size: 18px; color: var(--text-muted); text-decoration: line-through; display: none;">$199.99</span>
+          <span id="badge-discount-percent" class="badge-discount" style="display: none;">25% OFF</span>
+        </div>
+
+        <!-- SHORT PRODUCT DESCRIPTION -->
+        <p id="product-desc" style="font-size: 14.5px; color: var(--text-muted); line-height: 1.6; margin-bottom: 24px;">
+          Engineered with spatial 3D audio, open-back drivers, and high-fidelity acoustics. Deliver crystal clear team coordination and detect footsteps with absolute directional accuracy.
+        </p>
+
+        <!-- SIZE BUTTONS -->
+        <div style="margin-bottom: 32px;" id="cushion-options-container">
+          <div style="font-size:11px; font-weight:800; margin-bottom:12px; text-transform:uppercase; color: var(--text-main); letter-spacing: 0.05em;">EAR CUSHION MATERIAL</div>
+          <div style="display: flex; gap: 12px;">
+            <button class="cushion-opt-btn active" onclick="selectCushion(this)">Cooling Gel Leatherette</button>
+            <button class="cushion-opt-btn" onclick="selectCushion(this)">Velour Breathable Fabric</button>
+          </div>
+        </div>
+
+        <!-- QTY / ADD TO CART ROW -->
+        <div class="purchase-actions">
+          <div style="display: flex; gap: 16px; align-items: center; width: 100%;">
+            <div class="quantity-controls-premium">
+              <button class="qty-btn-premium" onclick="updateDetailQty(-1)">−</button>
+              <span class="qty-val-premium" id="detail-qty-val">1</span>
+              <button class="qty-btn-premium" onclick="updateDetailQty(1)">+</button>
+            </div>
+
+            <button onclick="addCurrentProduct()" class="btn btn-primary btn-purchase-add">ADD TO CART</button>
+          </div>
+          <button onclick="buyCurrentProductNow()" class="btn btn-secondary btn-purchase-buy">BUY NOW</button>
+        </div>
+
+        <!-- NEW REDESIGNED TRUST CARD -->
+        <div class="trust-info-card-premium" style="background-color: #F8F9FB; border: 1px solid #E2E8F0; border-radius: 12px; padding: 18px 20px; margin-top: 24px; color: #141416; display: flex; flex-direction: column; gap: 14px; text-align: left;">
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+            <span>Estimated Delivery: 2-4 Business Days</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            <span>Warranty: 2-Year Manufacturer Protection</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+            <span>Secure Payments: Fully encrypted checkout security</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 12px; font-size: 13.5px; font-weight: 500;">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink: 0;"><path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path></svg>
+            <span>Easy Returns: 30-Day Money Back Guarantee</span>
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+
+    <!-- WHY YOU'LL LOVE IT SECTION -->
+    <section style="margin-top: 64px; border-top: 1px solid var(--border-light); padding-top: 48px;">
+      <div style="text-align: center; margin-bottom: 40px;">
+        <h2 class="h2" style="font-size: 28px;">WHY YOU'LL LOVE IT</h2>
+        <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Uncompromising quality built for competitive eSports players</p>
+      </div>
+      <div class="features-grid">
+        <div class="feature-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"></path><polyline points="3.27 6.96 12 12.01 20.73 6.96"></polyline><line x1="12" y1="22.08" x2="12" y2="12"></line></svg>
+          <div class="feature-card-title">Premium Materials</div>
+          <div class="feature-card-desc">Crafted with aircraft-grade aluminum and luxury composite padding.</div>
+        </div>
+        <div class="feature-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a10 10 0 0 0-10 10c0 5.523 4.477 10 10 10s10-4.477 10-10A10 10 0 0 0 12 2zm1 10h-2V7h2v5zm0 4h-2v-2h2v2z"></path></svg>
+          <div class="feature-card-title">Ergonomic Design</div>
+          <div class="feature-card-desc">Tested by physical therapists to maintain posture and reduce muscle fatigue.</div>
+        </div>
+        <div class="feature-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <div class="feature-card-title">High Durability</div>
+          <div class="feature-card-desc">Tested through millions of active clicks, keypresses, and drops.</div>
+        </div>
+        <div class="feature-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          <div class="feature-card-title">Precision Eng.</div>
+          <div class="feature-card-desc">Sub-millisecond sensor and latency rates certified for league play.</div>
+        </div>
+        <div class="feature-card">
+          <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>
+          <div class="feature-card-title">Long Comfort</div>
+          <div class="feature-card-desc">Dual memory cushions design keeps cooling airflow for 12+ hour tournaments.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUCT TABS SECTION -->
+    <section class="tabs-wrapper">
+      <div class="tabs-header">
+        <button class="tab-btn active" onclick="switchTab('desc')">Description</button>
+        <button class="tab-btn" onclick="switchTab('specs')">Specifications</button>
+        <button class="tab-btn" onclick="switchTab('reviews')">Reviews</button>
+        <button class="tab-btn" onclick="switchTab('shipping')">Shipping & Returns</button>
+      </div>
+
+      <div class="tab-panel active" id="tab-content-desc">
+        <p id="tab-desc-text" style="font-size: 15px; line-height: 1.7; color: var(--text-muted);"></p>
+        <p style="margin-top: 16px; font-size: 15px; line-height: 1.7; color: var(--text-muted);">
+          Nexus Gear technology provides competitive players with the ultimate hardware weapon. Optimized frequency curves elevate critical in-game spatial cues, including footsteps and reloads, while sub-millisecond wireless data transfer ensures you react faster than the opponent. Built in collaboration with global pro gaming teams.
+        </p>
+      </div>
+
+      <div class="tab-panel" id="tab-content-specs">
+        <div class="specs-grid-container" id="specs-card-grid">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+
+      <div class="tab-panel" id="tab-content-reviews">
+        
+        <!-- REVIEWS SUMMARY -->
+        <div class="reviews-summary">
+          <div class="summary-left">
+            <div class="overall-num" id="reviews-overall-val">4.9</div>
+            <div class="overall-label">OUT OF 5.0</div>
+            <div class="stars" style="font-size: 20px; color: var(--color-accent-gold);">★★★★★</div>
+            <div class="reviews-count" id="reviews-summary-count">210 Verified Ratings</div>
+          </div>
+          <div class="summary-right">
+            <div class="rating-bar-row">
+              <span>5 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 85%;"></div></div>
+              <span>85%</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>4 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 10%;"></div></div>
+              <span>10%</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>3 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 3%;"></div></div>
+              <span>3%</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>2 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 1%;"></div></div>
+              <span>1%</span>
+            </div>
+            <div class="rating-bar-row">
+              <span>1 ★</span>
+              <div class="rating-bar-track"><div class="rating-bar-fill" style="width: 1%;"></div></div>
+              <span>1%</span>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px;">
+          <h4 style="font-size: 16px; font-weight: 800; color: var(--text-main); text-transform: uppercase;">Customer Reviews</h4>
+          <button class="btn btn-primary btn-sm" onclick="showToast('Write review module coming soon!')">WRITE REVIEW</button>
+        </div>
+
+        <!-- REVIEWS LIST -->
+        <div id="reviews-cards-list">
+          <!-- Populated dynamically via JS -->
+        </div>
+
+        <div style="text-align: center; margin-top: 24px;">
+          <button class="btn btn-ghost" onclick="showToast('All reviews loaded successfully.')">LOAD MORE REVIEWS</button>
+        </div>
+
+      </div>
+
+      <div class="tab-panel" id="tab-content-shipping">
+        <h4 style="color: var(--text-main); font-size: 16px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase;">Shipping Policy</h4>
+        <p style="margin-bottom: 16px;">We offer free standard express shipping on all orders over $99. Typical transit times are 2-4 business days within continental regions. Once your order has shipped, you will receive a tracking link via email to monitor package location in real-time.</p>
+        
+        <h4 style="color: var(--text-main); font-size: 16px; font-weight: 800; margin-bottom: 12px; text-transform: uppercase;">30-Day Returns Policy</h4>
+        <p>If you are not completely satisfied with your gaming accessory, you may return the package within 30 days of delivery for a full refund or exchange. Items must be returned in their original packaging, complete with all included cabling, manuals, and accessories. Return shipping labels are provided free of charge.</p>
+      </div>
+    </section>
+
+    <!-- PROMOTIONAL BANNER -->
+    <section class="promo-victory-banner">
+      <div class="promo-victory-content">
+        <h2 class="promo-victory-title">ENGINEERED FOR VICTORY</h2>
+        <p class="promo-victory-desc">Dominate competitive ladders with esports-grade accuracy, sub-millisecond reaction speeds, and luxury comfort designed to last.</p>
+        <a href="shop.html" class="btn btn-primary btn-lg" style="box-shadow: 0 4px 12px rgba(255, 30, 39, 0.3);">EXPLORE ECOSYSTEM</a>
+      </div>
+    </section>
+
+    <!-- RELATED PRODUCTS -->
+    <section style="margin-top: 64px;">
+      <h3 class="h3" style="margin-bottom: 24px; font-weight: 800; font-size: 22px;">YOU MAY ALSO LIKE</h3>
+      <div class="grid grid-cols-4" id="related-products-grid" style="gap: 20px;">
+        <!-- Dynamically loaded via JS -->
+      </div>
+    </section>
+
+    <!-- RECENTLY VIEWED -->
+    <section style="margin-top: 64px;">
+      <h3 class="h3" style="margin-bottom: 24px; font-weight: 800; font-size: 22px;">RECENTLY VIEWED</h3>
+      <div class="grid grid-cols-4" id="recently-viewed-grid" style="gap: 20px;">
+        <!-- Dynamically loaded via JS -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- STICKY PURCHASE BAR -->
+  <aside class="sticky-purchase-bar" id="sticky-purchase-bar">
+    <div class="container sticky-bar-content">
+      <div class="sticky-prod-info">
+        <img src="" id="sticky-bar-img" class="sticky-prod-img" alt="Thumbnail">
+        <div>
+          <span id="sticky-bar-name" class="sticky-prod-name">Quantum Sound Headset</span>
+          <span id="sticky-bar-price" class="sticky-prod-price">$149.99</span>
+        </div>
+      </div>
+      <div class="sticky-actions">
+        <button onclick="addCurrentProduct()" class="btn btn-primary btn-sm" style="height: 40px; padding: 0 20px; font-size: 13px;">ADD TO CART</button>
+        <button onclick="buyCurrentProductNow()" class="btn btn-ghost btn-sm" style="height: 40px; border: 1px solid var(--border-light); font-size: 13px;">BUY NOW</button>
+      </div>
+    </div>
+  </aside>
+
+  <!-- LIGHTBOX MODAL -->
+  <div class="lightbox-modal" id="lightbox-modal" onclick="closeLightbox()">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <img src="" id="lightbox-main-img" class="lightbox-content" alt="Lightbox Fullscreen View">
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="grid grid-cols-5" style="gap: 32px;">
+        <div>
+          <div class="footer-col-title">SHOP</div>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">Keyboards</a></li>
+            <li><a href="shop.html">Mice</a></li>
+            <li><a href="shop.html">Headsets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">SUPPORT</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">Shipping & Delivery</a></li>
+            <li><a href="contact.html">Returns & Refunds</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">COMPANY</div>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">RESOURCES</div>
+          <ul class="footer-links">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">FOLLOW US</div>
+          <div style="display: flex; gap: 12px;" id="footer-socials">
+            <!-- Populated with SVG social icons via components.js footer logic -->
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 NEXUS GEAR. All rights reserved.</div>
+        <div style="display: flex; gap: 16px; font-weight: 700; color: #FFF;">
+          <span>VISA</span> | <span>MASTERCARD</span> | <span>PAYPAL</span> | <span>APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay-backdrop" id="overlay-backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR CART 🛒</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal" style="color: var(--color-primary);">$0.00</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-lg" style="width: 100%; text-align: center;">VIEW CART</a>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR WISHLIST ❤️</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <!-- SEARCH OVERLAY -->
+  <div class="search-modal" id="search-modal">
+    <button class="drawer-close" onclick="closeAllDrawers()" style="position: absolute; top: 32px; right: 32px; color: #FFF; font-size: 28px;">✕</button>
+    <div class="search-modal-container">
+      <h3 style="color: #FFF; font-family: var(--font-secondary); font-size: 24px; margin-bottom: 20px; text-transform: uppercase;">SEARCH NEXUS GEAR</h3>
+      <div class="input-search-wrapper" style="margin-bottom: 24px;">
+        <input type="text" placeholder="Search keyboards, headsets, mice..." class="input-control input-search" oninput="handleSearch(this.value)" autofocus style="font-size: 16px; padding: 16px 20px;">
+      </div>
+      <div id="search-results"></div>
+    </div>
+  </div>
+
+  <script src="components.js"></script>
+  <script>
+    let currentQty = 1;
+    let selectedProductId = 'p10'; // default product ID
+
+    // Specs category mapping data
+    const specsData = {
+      chairs: [
+        { label: 'FRAME MATERIAL', val: 'Reinforced Steel Base' },
+        { label: 'FOAM DENSITY', val: 'High-Density Moulded Foam' },
+        { label: 'RECLINE ANGLE', val: '90 - 160 Degrees Tilt' },
+        { label: 'GAS LIFT SYSTEM', val: 'Heavy Duty Class 4 Gas Lift' }
+      ],
+      desks: [
+        { label: 'TABLE SURFACE', val: 'Textured Carbon Fiber Finish' },
+        { label: 'HEIGHT SYSTEM', val: 'Electric Dual-Motor Adjustable' },
+        { label: 'LEG CONSTRUCT', val: 'T-Shape Heavy Steel Support' },
+        { label: 'CABLE SYSTEMS', val: 'Under-desk Netting & Cutouts' }
+      ],
+      headsets: [
+        { label: 'DRIVER DIAMETER', val: '50mm Neodymium Drivers' },
+        { label: 'FREQ. RESPONSE', val: '12Hz - 28KHz HD Audio' },
+        { label: 'CONNECTION TYPE', val: 'Ultra-low Latency 2.4GHz USB' },
+        { label: 'PRODUCT WEIGHT', val: '295 grams Ergonomic Build' }
+      ],
+      keyboards: [
+        { label: 'SWITCH CONSTRUCT', val: 'LK Light Strike Optical' },
+        { label: 'FORM FACTOR', val: 'Compact 65% Tournament Layout' },
+        { label: 'KEYCAP MATERIAL', val: 'Double-Shot PBT Texture' },
+        { label: 'LIGHTING CONTROL', val: 'Dynamic Chroma RGB per-key' }
+      ],
+      mice: [
+        { label: 'OPTICAL SENSOR', val: 'Focus Pro 30K High-Precision' },
+        { label: 'SWITCH LIFESPAN', val: 'Optical Gen-3 (90M clicks)' },
+        { label: 'BATTERY CHARGE', val: 'Up to 90 Hours Wireless Run' },
+        { label: 'WEIGHT CLASS', val: 'Ultra-lightweight 58g Build' }
+      ],
+      controllers: [
+        { label: 'STICK CONSTRUCT', val: 'Hall Effect Electromagnetic Sticks' },
+        { label: 'CONNECT MODES', val: 'Tri-Mode (Bluetooth / 2.4G / Cable)' },
+        { label: 'BATTERY POWER', val: '1000mAh Rechargeable (15H run)' },
+        { label: 'TRIGGERS TYPE', val: 'Asymmetrical Linear Vibration Motors' }
+      ]
+    };
+
+    // Mock customer reviews database to draw from based on ratings count
+    const reviewComments = [
+      { name: 'Marcus B.', rating: 5, date: 'July 22, 2026', text: 'Excellent build quality and tactile feedback. I can feel the exact positional accuracy in competitive match ups. Highly recommended!' },
+      { name: 'Jason C.', rating: 5, date: 'July 18, 2026', text: 'Extremely comfortable ergonomic design, and the wireless connection has zero delay. Definitely elevated my gaming sessions.' },
+      { name: 'Sarah K.', rating: 4, date: 'July 14, 2026', text: 'Great hardware, sleek layout, and comfortable padding. Highly satisfied.' },
+      { name: 'David M.', rating: 5, date: 'July 10, 2026', text: 'Top class performance. The response rate is absolutely fantastic. Fits nicely.' }
+    ];
+
+    function selectThumb(index, transformStyle) {
+      document.querySelectorAll('.thumb-card').forEach(el => el.classList.remove('active'));
+      document.querySelectorAll('.thumb-card')[index].classList.add('active');
+      
+      const mainImg = document.getElementById('gallery-main-img');
+      
+      // Apply smooth transition opacity fade
+      mainImg.style.opacity = '0';
+      setTimeout(() => {
+        mainImg.style.transform = transformStyle === 'none' ? '' : transformStyle;
+        mainImg.style.filter = transformStyle.includes('hue-rotate') ? 'hue-rotate(90deg)' : '';
+        mainImg.style.opacity = '1';
+      }, 150);
+    }
+
+    function selectCushion(btn) {
+      document.querySelectorAll('.cushion-opt-btn').forEach(el => el.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    function openLightbox() {
+      const modal = document.getElementById('lightbox-modal');
+      const modalImg = document.getElementById('lightbox-main-img');
+      const mainImg = document.getElementById('gallery-main-img');
+      
+      modalImg.src = mainImg.src;
+      modalImg.style.transform = mainImg.style.transform;
+      modalImg.style.filter = mainImg.style.filter;
+      modal.classList.add('open');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox-modal').classList.remove('open');
+    }
+
+    function updateDetailQty(delta) {
+      currentQty += delta;
+      if (currentQty < 1) currentQty = 1;
+      document.getElementById('detail-qty-val').textContent = currentQty;
+    }
+
+    function addCurrentProduct() {
+      const item = cartState.find(c => c.productId === selectedProductId);
+      if (item) {
+        item.qty += currentQty;
+      } else {
+        cartState.push({ productId: selectedProductId, qty: currentQty });
+      }
+      saveState();
+      showToast('Item added to cart.');
+      openDrawer('cart-drawer');
+    }
+
+    function buyCurrentProductNow() {
+      const item = cartState.find(c => c.productId === selectedProductId);
+      if (item) {
+        item.qty = currentQty;
+      } else {
+        cartState.push({ productId: selectedProductId, qty: currentQty });
+      }
+      saveState();
+      window.location.href = 'checkout.html';
+    }
+
+    function switchTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(panel => panel.classList.remove('active'));
+
+      event.target.classList.add('active');
+      document.getElementById(`tab-content-${tab}`).classList.add('active');
+    }
+
+    // Dynamic track recently viewed products in localStorage
+    function trackRecentlyViewed(id) {
+      let viewed = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+      viewed = viewed.filter(v => v !== id);
+      viewed.unshift(id);
+      if (viewed.length > 4) viewed.pop();
+      localStorage.setItem('recentlyViewed', JSON.stringify(viewed));
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const params = new URLSearchParams(window.location.search);
+      let id = params.get('id');
+      if (!id) id = 'p10'; // default fallback
+      
+      const prod = PRODUCTS_DATA.find(p => p.id === id);
+      if (prod) {
+        selectedProductId = id;
+        trackRecentlyViewed(id);
+
+        // Load details text
+        document.getElementById('product-title').textContent = prod.name;
+        document.getElementById('product-desc').textContent = prod.desc;
+        document.getElementById('tab-desc-text').textContent = prod.desc;
+        document.getElementById('crumb-product-name').textContent = prod.name;
+        document.getElementById('crumb-category-name').textContent = prod.category.toUpperCase();
+        document.getElementById('crumb-category-name').href = `shop.html?category=${prod.category}`;
+
+        // Setup Main Image and 5 thumbnails
+        document.getElementById('gallery-main-img').src = prod.image;
+        for (let i = 0; i < 5; i++) {
+          const thumb = document.getElementById(`thumb-img-${i}`);
+          if (thumb) thumb.src = prod.image;
+        }
+
+        // Setup price section details
+        const currentPrice = prod.price;
+        const isDiscounted = prod.badge === '25% OFF';
+
+        if (isDiscounted && prod.oldPrice) {
+          const originalPrice = prod.oldPrice;
+          const savings = originalPrice - currentPrice;
+          const discountPercent = Math.round((savings / originalPrice) * 100);
+
+          document.getElementById('product-price').textContent = `$${currentPrice.toFixed(2)}`;
+          document.getElementById('product-old-price').style.display = 'inline';
+          document.getElementById('product-old-price').textContent = `$${originalPrice.toFixed(2)}`;
+          document.getElementById('badge-top-discount').style.display = 'inline';
+          document.getElementById('badge-top-discount').textContent = `SAVE ${discountPercent}% OFF`;
+          
+          document.getElementById('badge-discount-percent').style.display = 'inline-block';
+          document.getElementById('badge-discount-percent').textContent = `${discountPercent}% OFF`;
+        } else {
+          document.getElementById('product-price').textContent = `$${currentPrice.toFixed(2)}`;
+          document.getElementById('product-old-price').style.display = 'none';
+          document.getElementById('badge-top-discount').style.display = 'none';
+          document.getElementById('badge-discount-percent').style.display = 'none';
+        }
+
+        // Populate dynamic ratings
+        document.getElementById('val-rating').textContent = prod.rating.toFixed(1);
+        document.getElementById('val-reviews-count').textContent = `(${prod.reviews} Reviews)`;
+        document.getElementById('reviews-overall-val').textContent = prod.rating.toFixed(1);
+        document.getElementById('reviews-summary-count').textContent = `${prod.reviews} Verified Ratings`;
+
+        // Populate spec grid dynamically based on categories
+        const cardGrid = document.getElementById('specs-card-grid');
+        if (cardGrid) {
+          const specsList = specsData[prod.category] || specsData['headsets'];
+          cardGrid.innerHTML = specsList.map(s => `
+            <div class="spec-card">
+              <span class="spec-card-title">${s.label}</span>
+              <span class="spec-card-val">${s.val}</span>
+            </div>
+          `).join('');
+        }
+
+        // Populate reviews dynamically
+        const reviewsContainer = document.getElementById('reviews-cards-list');
+        if (reviewsContainer) {
+          reviewsContainer.innerHTML = reviewComments.map(r => `
+            <div class="review-card">
+              <div class="review-header">
+                <div style="display: flex; align-items: center; gap: 12px;">
+                  <div class="reviewer-avatar">${r.name.split(' ').map(n => n[0]).join('')}</div>
+                  <div>
+                    <div style="display: flex; align-items: center; gap: 8px;">
+                      <span class="reviewer-name" style="font-weight: 800; color: var(--text-main); font-size: 14px;">${r.name}</span>
+                      <span class="badge-verified">✓ Verified Purchase</span>
+                    </div>
+                    <div class="stars" style="color: var(--color-accent-gold); font-size: 12px; margin-top: 2px;">
+                      ${'★'.repeat(r.rating)}${'☆'.repeat(5 - r.rating)}
+                    </div>
+                  </div>
+                </div>
+                <span class="review-date">${r.date}</span>
+              </div>
+              <p class="review-text">${r.text}</p>
+            </div>
+          `).join('');
+        }
+
+        // Load sticky purchase bar values
+        document.getElementById('sticky-bar-img').src = prod.image;
+        document.getElementById('sticky-bar-name').textContent = prod.name;
+        document.getElementById('sticky-bar-price').textContent = `$${currentPrice.toFixed(2)}`;
+
+        // Hide cushion options container if not headsets
+        const cushionContainer = document.getElementById('cushion-options-container');
+        if (cushionContainer) {
+          cushionContainer.style.display = prod.category === 'headsets' ? 'block' : 'none';
+        }
+
+        // Load Related Products (You May Also Like)
+        const relatedGrid = document.getElementById('related-products-grid');
+        if (relatedGrid) {
+          const relatedList = PRODUCTS_DATA.filter(p => p.category === prod.category && p.id !== prod.id).slice(0, 4);
+          relatedGrid.innerHTML = relatedList.map(p => renderProductCard(p)).join('');
+        }
+
+        // Load Recently Viewed Products
+        const viewedGrid = document.getElementById('recently-viewed-grid');
+        if (viewedGrid) {
+          const viewedIds = JSON.parse(localStorage.getItem('recentlyViewed')) || [];
+          const viewedList = PRODUCTS_DATA.filter(p => viewedIds.includes(p.id) && p.id !== prod.id).slice(0, 4);
+          if (viewedList.length > 0) {
+            viewedGrid.innerHTML = viewedList.map(p => renderProductCard(p)).join('');
+          } else {
+            // fallback if no viewed list yet
+            const fallbackList = PRODUCTS_DATA.filter(p => p.id !== prod.id).slice(0, 4);
+            viewedGrid.innerHTML = fallbackList.map(p => renderProductCard(p)).join('');
+          }
+        }
+      }
+
+      // Lens zoom hover capability
+      const container = document.getElementById('main-image-container');
+      const img = document.getElementById('gallery-main-img');
+      const lens = document.getElementById('zoom-lens');
+      const view = document.getElementById('zoom-viewport');
+
+      container.addEventListener('mouseenter', () => {
+        lens.style.display = 'block';
+        view.style.display = 'block';
+        view.style.backgroundImage = `url('${img.src}')`;
+        view.style.backgroundSize = `${img.offsetWidth * 2.5}px ${img.offsetHeight * 2.5}px`;
+      });
+
+      container.addEventListener('mouseleave', () => {
+        lens.style.display = 'none';
+        view.style.display = 'none';
+      });
+
+      container.addEventListener('mousemove', (e) => {
+        const rect = img.getBoundingClientRect();
+        let x = e.clientX - rect.left - (lens.offsetWidth / 2);
+        let y = e.clientY - rect.top - (lens.offsetHeight / 2);
+
+        if (x < 0) x = 0;
+        if (y < 0) y = 0;
+        if (x > img.offsetWidth - lens.offsetWidth) x = img.offsetWidth - lens.offsetWidth;
+        if (y > img.offsetHeight - lens.offsetHeight) y = img.offsetHeight - lens.offsetHeight;
+
+        lens.style.left = `${x}px`;
+        lens.style.top = `${y}px`;
+        view.style.backgroundPosition = `-${x * 2.5}px -${y * 2.5}px`;
+      });
+
+      // Sticky Purchase Bar Scroll Listener
+      const stickyBar = document.getElementById('sticky-purchase-bar');
+      window.addEventListener('scroll', () => {
+        const mainContentHeight = container.getBoundingClientRect().bottom + window.scrollY;
+        if (window.scrollY > mainContentHeight) {
+          stickyBar.classList.add('open');
+        } else {
+          stickyBar.classList.remove('open');
+        }
+      });
+    });
+  </script>
+</body>
+</html>

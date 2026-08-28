@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Frequently Asked Questions | NEXUS GEAR</title>
+  <meta name="description" content="Read full answers on NEXUS GEAR keyboard shipping rates, returns, payments, and product warranties.">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>🚀 FREE EXPRESS SHIPPING ON ORDERS OVER $99 | USE CODE: NEXUS2026</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html" style="color: var(--text-white-muted);">Login / Register</a>
+        <a href="contact.html" style="color: var(--text-white-muted);">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      
+      <a href="index.html" class="brand-logo" title="NEXUS GEAR Homepage">
+        <div class="brand-icon">N</div>
+        <div class="brand-text">
+          <div class="brand-name">NEXUS <span>GEAR</span></div>
+          <div class="brand-tagline">Play Beyond Limits</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="categories.html" class="nav-link">Categories</a></div>
+        <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+        <div class="nav-item"><a href="account.html" class="nav-link">Account</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn" onclick="openDrawer('search-modal')" title="Search Products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('wishlist-drawer')" title="View Wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-badge">2</span>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('cart-drawer')" title="View Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-count" id="cart-badge">1</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- FAQ HERO -->
+  <section style="background: radial-gradient(circle at 80% 50%, rgba(255, 30, 39, 0.1) 0%, rgba(10, 10, 12, 0.98) 70%), #0A0A0C; padding: 48px 0; color: #FFF; border-bottom: 1px solid var(--border-dark);">
+    <div class="container">
+      <nav class="breadcrumb" style="color: var(--text-white-muted);">
+        <a href="index.html" style="color: var(--text-white-muted);">HOME</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current" style="color: var(--color-primary);">HELP CENTER FAQ</span>
+      </nav>
+
+      <h1 class="h1" style="font-size: 38px; color: #FFF; margin-bottom: 8px;">FREQUENTLY ASKED QUESTIONS</h1>
+      <p style="color: var(--text-white-muted); font-size: 15px; max-width: 600px;">
+        Instant answers regarding shipment delays, returns processing, custom keyboard switch modifications, and orders.
+      </p>
+    </div>
+  </section>
+
+  <!-- FAQ ACCORDION LIST -->
+  <main class="container" style="margin-top: 48px; margin-bottom: 64px; max-width: 800px;">
+    
+    <div style="display: flex; flex-direction: column; gap: 16px;">
+      
+      <div class="faq-item" onclick="toggleFaqItem(this)">
+        <div class="faq-question">
+          <span>What is your hardware warranty policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          All official NEXUS GEAR products (keyboards, mouse, controllers, audio headsets) carry a 2-Year Limited Manufacturer Warranty. We offer free shipping for returns processing inside the United States.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaqItem(this)">
+        <div class="faq-question">
+          <span>How long does shipping take?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Orders are processed and packaged within 24 hours. Express shipping takes 1-2 business days, while standard free shipping takes 3-5 business days. International delivery takes 5-10 business days.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaqItem(this)">
+        <div class="faq-question">
+          <span>What is your returns and refunds policy?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          We offer a 30-day hassle-free return window for all items returned in their original packaging. Once inspected at our LA warehouse, refunds are credited back to your original payment method within 3 business days.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaqItem(this)">
+        <div class="faq-question">
+          <span>Are the mechanical keyboards hot-swappable?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Yes! The Nexus V1 and Apex Carbon models are completely hot-swappable and support both 3-pin and 5-pin mechanical switches (Cherry MX, Gateron, Kailh, etc.) without requiring soldering.
+        </div>
+      </div>
+
+      <div class="faq-item" onclick="toggleFaqItem(this)">
+        <div class="faq-question">
+          <span>Can I pay using cryptocurrencies?</span>
+          <span class="faq-icon">+</span>
+        </div>
+        <div class="faq-answer">
+          Currently, we accept major credit cards (Visa, Mastercard, American Express), secure PayPal, Apple Pay, Google Pay, and Cash on Delivery (COD) for selected regions.
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="grid grid-cols-5" style="gap: 32px;">
+        <div>
+          <div class="footer-col-title">SHOP</div>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">Keyboards</a></li>
+            <li><a href="shop.html">Mice</a></li>
+            <li><a href="shop.html">Headsets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">SUPPORT</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">Shipping & Delivery</a></li>
+            <li><a href="contact.html">Returns & Refunds</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">COMPANY</div>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">RESOURCES</div>
+          <ul class="footer-links">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">FOLLOW US</div>
+          <div style="display: flex; gap: 12px;">
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Twitter / X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a>
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2024 NEXUS GEAR. All rights reserved.</div>
+        <div style="display: flex; gap: 16px; font-weight: 700; color: #FFF;">
+          <span>VISA</span> | <span>MASTERCARD</span> | <span>PAYPAL</span> | <span>APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay-backdrop" id="overlay-backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR CART 🛒</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal" style="color: var(--color-primary);">$0.00</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-lg" style="width: 100%; text-align: center;">VIEW CART</a>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR WISHLIST ❤️</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <script src="components.js"></script>
+  <script>
+    function toggleFaqItem(itemEl) {
+      const answer = itemEl.querySelector('.faq-answer');
+      const icon = itemEl.querySelector('.faq-icon');
+      const isOpen = answer.style.display === 'block';
+
+      // Close all other panels
+      document.querySelectorAll('.faq-answer').forEach(a => a.style.display = 'none');
+      document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+
+      if (!isOpen) {
+        answer.style.display = 'block';
+        if (icon) icon.textContent = '−';
+      }
+    }
+  </script>
+</body>
+</html>

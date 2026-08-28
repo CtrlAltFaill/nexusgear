@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Checkout | NEXUS GEAR</title>
+  <meta name="description" content="Secure Checkout system for NEXUS GEAR gaming accessories. Enter shipping addresses and payment profiles.">
+  
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .payment-option {
+      background: var(--bg-main);
+      border: 1.5px solid var(--border-light);
+      border-radius: var(--radius-card);
+      padding: 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all var(--transition-fast);
+    }
+    .payment-option:hover, .payment-option.active {
+      border-color: var(--color-primary);
+      box-shadow: var(--shadow-hover);
+    }
+    .payment-radio {
+      accent-color: var(--color-primary);
+      width: 18px;
+      height: 18px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>🚀 SECURE CHECKOUT | SSL 256-BIT ENCRYPTION</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html" style="color: var(--text-white-muted);">Login / Register</a>
+        <a href="contact.html" style="color: var(--text-white-muted);">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      
+      <a href="index.html" class="brand-logo" title="NEXUS GEAR Homepage">
+        <div class="brand-icon">N</div>
+        <div class="brand-text">
+          <div class="brand-name">NEXUS <span>GEAR</span></div>
+          <div class="brand-tagline">Play Beyond Limits</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="categories.html" class="nav-link">Categories</a></div>
+        <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+        <div class="nav-item"><a href="account.html" class="nav-link">Account</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn" onclick="openDrawer('search-modal')" title="Search Products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BREADCRUMB -->
+  <section style="background: radial-gradient(circle at 80% 50%, rgba(255, 30, 39, 0.1) 0%, rgba(10, 10, 12, 0.98) 70%), #0A0A0C; padding: 32px 0; color: #FFF; border-bottom: 1px solid var(--border-dark);">
+    <div class="container">
+      <nav class="breadcrumb" style="color: var(--text-white-muted);">
+        <a href="index.html" style="color: var(--text-white-muted);">HOME</a>
+        <span class="breadcrumb-separator">/</span>
+        <a href="cart.html" style="color: var(--text-white-muted);">CART</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current" style="color: var(--color-primary);">SECURE CHECKOUT</span>
+      </nav>
+      <h1 class="h1" style="font-size: 32px; color: #FFF;">SECURE CHECKOUT</h1>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <main class="container" style="margin-top: 48px; margin-bottom: 64px;">
+    <div style="display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px;">
+      
+      <!-- BILLING DETAILS -->
+      <div>
+        <h3 class="h3" style="margin-bottom: 24px; border-bottom: 1.5px solid var(--border-light); padding-bottom: 8px;">1. BILLING & SHIPPING DETAILS</h3>
+        
+        <form id="checkout-form" onsubmit="event.preventDefault(); triggerOrderPlaced();" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="input-group">
+              <label class="input-label">FIRST NAME *</label>
+              <input type="text" required class="input-control" placeholder="Alex">
+            </div>
+            <div class="input-group">
+              <label class="input-label">LAST NAME *</label>
+              <input type="text" required class="input-control" placeholder="Mercer">
+            </div>
+          </div>
+
+          <div class="input-group">
+            <label class="input-label">STREET ADDRESS *</label>
+            <input type="text" required class="input-control" placeholder="124 Esports Blvd, Apt 4">
+          </div>
+
+          <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px;">
+            <div class="input-group">
+              <label class="input-label">CITY *</label>
+              <input type="text" required class="input-control" placeholder="Los Angeles">
+            </div>
+            <div class="input-group">
+              <label class="input-label">STATE / REGION *</label>
+              <input type="text" required class="input-control" placeholder="CA">
+            </div>
+            <div class="input-group">
+              <label class="input-label">ZIP / POSTAL CODE *</label>
+              <input type="text" required class="input-control" placeholder="90015">
+            </div>
+          </div>
+
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <div class="input-group">
+              <label class="input-label">EMAIL ADDRESS *</label>
+              <input type="email" required class="input-control" placeholder="alex@esports.com">
+            </div>
+            <div class="input-group">
+              <label class="input-label">PHONE NUMBER *</label>
+              <input type="tel" required class="input-control" placeholder="+1 (555) 019-2834">
+            </div>
+          </div>
+
+          <!-- PAYMENT METHODS -->
+          <h3 class="h3" style="margin-top: 32px; margin-bottom: 20px; border-bottom: 1.5px solid var(--border-light); padding-bottom: 8px;">2. PAYMENT OPTIONS</h3>
+          
+          <div style="display: flex; flex-direction: column; gap: 12px;">
+            <label class="payment-option active" id="pay-cc">
+              <input type="radio" name="payment" checked class="payment-radio" onclick="setPayment('cc')">
+              <span>Credit Card (Visa, Mastercard, Amex)</span>
+            </label>
+
+            <label class="payment-option" id="pay-pp">
+              <input type="radio" name="payment" class="payment-radio" onclick="setPayment('pp')">
+              <span>Secure PayPal</span>
+            </label>
+
+            <label class="payment-option" id="pay-cod">
+              <input type="radio" name="payment" class="payment-radio" onclick="setPayment('cod')">
+              <span>Cash on Delivery</span>
+            </label>
+          </div>
+
+          <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 32px;">PLACE SECURE ORDER 🔒</button>
+        </form>
+      </div>
+
+      <!-- ORDER SUMMARY -->
+      <aside style="background-color: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-card); padding: 32px; height: fit-content; box-shadow: var(--shadow-card);">
+        <h3 class="h3" style="margin-bottom: 20px;">YOUR ORDER</h3>
+        
+        <div style="display: flex; flex-direction: column; gap: 16px;" id="checkout-summary-list">
+          <!-- Dynamic Checkout Products List -->
+        </div>
+
+        <div style="border-top: 1.5px solid var(--border-light); margin-top: 24px; padding-top: 24px; display: flex; flex-direction: column; gap: 12px; font-size: 14px;">
+          <div style="display: flex; justify-content: space-between;">
+            <span>Subtotal</span>
+            <span id="co-subtotal">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>Estimated Shipping</span>
+            <span id="co-shipping">FREE</span>
+          </div>
+          <div style="display: flex; justify-content: space-between;">
+            <span>Estimated Tax</span>
+            <span id="co-tax">$0.00</span>
+          </div>
+          <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; border-top: 1px solid var(--border-light); padding-top: 16px; color: var(--text-main);">
+            <span>ORDER TOTAL</span>
+            <span id="co-total" style="color: var(--color-primary);">$0.00</span>
+          </div>
+        </div>
+      </aside>
+
+    </div>
+  </main>
+
+  <!-- CONFIRMATION MODAL -->
+  <div class="overlay-backdrop" id="co-backdrop" onclick="closeCoModal()"></div>
+  <div class="modal-window" id="co-modal" style="text-align: center; max-width: 460px; padding: 48px 32px;">
+    <div style="width: 80px; height: 80px; border-radius: 50%; background-color: var(--color-accent-green); color: #FFF; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 24px auto;">✓</div>
+    <h2 class="h2" style="margin-bottom: 12px;">ORDER SECURED!</h2>
+    <p style="font-size: 14px; color: var(--text-muted); line-height: 1.6; margin-bottom: 32px;">
+      Your transaction was authorized successfully. Order ID: <strong>#NG-2026-9812</strong> has been logged. Check your email for shipping notifications.
+    </p>
+    <a href="index.html" class="btn btn-primary btn-lg" style="width: 100%;">RETURN TO BASE</a>
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="components.js"></script>
+  <script>
+    function renderCheckout() {
+      const container = document.getElementById('checkout-summary-list');
+      if (!container) return;
+
+      if (cartState.length === 0) {
+        window.location.href = 'shop.html';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = cartState.map(item => {
+        const prod = PRODUCTS_DATA.find(p => p.id === item.productId);
+        if (!prod) return '';
+
+        const itemTotal = prod.price * item.qty;
+        subtotal += itemTotal;
+
+        return `
+          <div style="display:flex; align-items:center; justify-content:space-between;">
+            <div style="display:flex; align-items:center; gap:12px;">
+              <img src="${prod.image}" alt="${prod.name}" style="width:40px; height:40px; object-fit:contain; background:#FFF; border:1px solid var(--border-light); padding:2px; border-radius:4px;">
+              <div>
+                <div style="font-size:13px; font-weight:700; max-width:180px; text-overflow:ellipsis; white-space:nowrap; overflow:hidden;">${prod.name}</div>
+                <div style="font-size:11px; color:var(--text-muted);">Qty: ${item.qty}</div>
+              </div>
+            </div>
+            <span style="font-size:13px; font-weight:800;">$${itemTotal.toFixed(2)}</span>
+          </div>
+        `;
+      }).join('');
+
+      document.getElementById('co-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      
+      const shipping = subtotal >= 99 ? 0 : 9.99;
+      document.getElementById('co-shipping').textContent = shipping === 0 ? 'FREE' : `$${shipping.toFixed(2)}`;
+
+      const tax = subtotal * 0.08;
+      document.getElementById('co-tax').textContent = `$${tax.toFixed(2)}`;
+
+      const total = subtotal + shipping + tax;
+      document.getElementById('co-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function setPayment(method) {
+      document.querySelectorAll('.payment-option').forEach(o => o.classList.remove('active'));
+      document.getElementById(`pay-${method}`).classList.add('active');
+    }
+
+    function triggerOrderPlaced() {
+      cartState = [];
+      saveState();
+      
+      const modal = document.getElementById('co-modal');
+      const backdrop = document.getElementById('co-backdrop');
+      modal.classList.add('open');
+      backdrop.classList.add('open');
+    }
+
+    function closeCoModal() {
+      document.getElementById('co-modal').classList.remove('open');
+      document.getElementById('co-backdrop').classList.remove('open');
+      window.location.href = 'index.html';
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCheckout();
+    });
+  </script>
+</body>
+</html>

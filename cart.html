@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Shopping Cart | NEXUS GEAR</title>
+  <meta name="description" content="View items in your shopping cart, apply coupon discounts, and calculate shipping rates.">
+  
+  <link rel="stylesheet" href="index.css">
+  <style>
+    .cart-progress-bar {
+      height: 8px;
+      background-color: var(--border-light);
+      border-radius: var(--radius-pill);
+      overflow: hidden;
+      margin-top: 8px;
+    }
+    .cart-progress-fill {
+      height: 100%;
+      background-color: var(--color-primary);
+      width: 0%;
+      transition: width var(--transition-normal);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>🚀 FREE EXPRESS SHIPPING ON ORDERS OVER $99 | USE CODE: NEXUS2026</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html" style="color: var(--text-white-muted);">Login / Register</a>
+        <a href="contact.html" style="color: var(--text-white-muted);">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      
+      <a href="index.html" class="brand-logo" title="NEXUS GEAR Homepage">
+        <div class="brand-icon">N</div>
+        <div class="brand-text">
+          <div class="brand-name">NEXUS <span>GEAR</span></div>
+          <div class="brand-tagline">Play Beyond Limits</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="categories.html" class="nav-link">Categories</a></div>
+        <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+        <div class="nav-item"><a href="account.html" class="nav-link">Account</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn" onclick="openDrawer('search-modal')" title="Search Products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('wishlist-drawer')" title="View Wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-badge">2</span>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('cart-drawer')" title="View Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-count" id="cart-badge">1</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- CART HERO -->
+  <section style="background: radial-gradient(circle at 80% 50%, rgba(255, 30, 39, 0.1) 0%, rgba(10, 10, 12, 0.98) 70%), #0A0A0C; padding: 48px 0; color: #FFF; border-bottom: 1px solid var(--border-dark);">
+    <div class="container">
+      <nav class="breadcrumb" style="color: var(--text-white-muted);">
+        <a href="index.html" style="color: var(--text-white-muted);">HOME</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current" style="color: var(--color-primary);">SHOPPING CART</span>
+      </nav>
+
+      <h1 class="h1" style="font-size: 38px; color: #FFF; margin-bottom: 8px;">YOUR CART</h1>
+      <p style="color: var(--text-white-muted); font-size: 15px; max-width: 600px;">
+        Review your gaming hardware selections, adjust counts, or apply promotional code discounts.
+      </p>
+    </div>
+  </section>
+
+  <!-- CART GRID -->
+  <main class="container" style="margin-top: 48px; margin-bottom: 64px;">
+    <div style="display: grid; grid-template-columns: 1fr 380px; gap: 40px;" id="cart-page-layout">
+      
+      <!-- ITEMS TABLE -->
+      <div>
+        <table style="width: 100%; border-collapse: collapse; text-align: left; font-size: 14px;">
+          <thead>
+            <tr style="border-bottom: 1.5px solid var(--border-light); padding-bottom: 12px; color: var(--text-muted); text-transform: uppercase;">
+              <th style="padding-bottom: 12px;">PRODUCT</th>
+              <th style="padding-bottom: 12px;">PRICE</th>
+              <th style="padding-bottom: 12px;">QUANTITY</th>
+              <th style="padding-bottom: 12px;">TOTAL</th>
+              <th style="padding-bottom: 12px;">REMOVE</th>
+            </tr>
+          </thead>
+          <tbody id="cart-table-body">
+            <!-- Rendered via JS -->
+          </tbody>
+        </table>
+
+        <!-- COUPON -->
+        <div style="display: flex; gap: 16px; margin-top: 32px;">
+          <input type="text" id="coupon-code" placeholder="Enter coupon (e.g. NEXUS2026)" class="input-control" style="max-width: 260px;">
+          <button onclick="applyCoupon()" class="btn btn-secondary btn-md">APPLY COUPON</button>
+        </div>
+      </div>
+
+      <!-- SUMMARY SIDEBAR -->
+      <div style="background-color: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-card); padding: 32px; display: flex; flex-direction: column; gap: 20px; height: fit-content; box-shadow: var(--shadow-card);">
+        <h3 class="h3" style="font-size: 20px;">ORDER SUMMARY</h3>
+        
+        <!-- FREE SHIPPING BAR -->
+        <div style="border-bottom: 1px solid var(--border-light); padding-bottom: 16px;">
+          <div style="font-size: 12px; font-weight: 700; color: var(--text-main);" id="shipping-progress-text">Spend $0.01 more for Free Shipping!</div>
+          <div class="cart-progress-bar">
+            <div class="cart-progress-fill" id="shipping-progress-fill"></div>
+          </div>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+          <span>Subtotal</span>
+          <span id="summary-subtotal">$0.00</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 14px; color: var(--color-accent-green);" id="discount-row">
+          <span>Discount (20% Code)</span>
+          <span id="summary-discount">-$0.00</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+          <span>Estimated Shipping</span>
+          <span id="summary-shipping">FREE</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+          <span>Estimated Tax</span>
+          <span id="summary-tax">$0.00</span>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; border-top: 1px solid var(--border-light); padding-top: 16px; color: var(--text-main);">
+          <span>ORDER TOTAL</span>
+          <span id="summary-total" style="color: var(--color-primary);">$0.00</span>
+        </div>
+
+        <a href="checkout.html" class="btn btn-primary btn-lg" style="width: 100%; text-align: center; margin-top: 12px;">PROCEED TO CHECKOUT</a>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="grid grid-cols-5" style="gap: 32px;">
+        <div>
+          <div class="footer-col-title">SHOP</div>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">Keyboards</a></li>
+            <li><a href="shop.html">Mice</a></li>
+            <li><a href="shop.html">Headsets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">SUPPORT</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">Shipping & Delivery</a></li>
+            <li><a href="contact.html">Returns & Refunds</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">COMPANY</div>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">RESOURCES</div>
+          <ul class="footer-links">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">FOLLOW US</div>
+          <div style="display: flex; gap: 12px;">
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Twitter / X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a>
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2024 NEXUS GEAR. All rights reserved.</div>
+        <div style="display: flex; gap: 16px; font-weight: 700; color: #FFF;">
+          <span>VISA</span> | <span>MASTERCARD</span> | <span>PAYPAL</span> | <span>APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay-backdrop" id="overlay-backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR CART 🛒</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal" style="color: var(--color-primary);">$0.00</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-lg" style="width: 100%; text-align: center;">VIEW CART</a>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR WISHLIST ❤️</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <script src="components.js"></script>
+  <script>
+    let isDiscountApplied = false;
+
+    function renderCartPage() {
+      const tbody = document.getElementById('cart-table-body');
+      const layout = document.getElementById('cart-page-layout');
+      if (!tbody) return;
+
+      if (cartState.length === 0) {
+        layout.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 60px 0;"><h3 class="h3" style="margin-bottom:16px;">Your cart is empty.</h3><a href="shop.html" class="btn btn-primary btn-lg">BROWSE SHOP CATALOG</a></div>`;
+        return;
+      }
+
+      let subtotal = 0;
+      tbody.innerHTML = cartState.map(item => {
+        const prod = PRODUCTS_DATA.find(p => p.id === item.productId);
+        if (!prod) return '';
+
+        const itemTotal = prod.price * item.qty;
+        subtotal += itemTotal;
+
+        return `
+          <tr style="border-bottom: 1px solid var(--border-light);">
+            <td style="padding: 16px 0; display:flex; align-items:center; gap:16px;">
+              <img src="${prod.image}" alt="${prod.name}" style="width:50px; height:50px; object-fit:contain; background:var(--bg-subtle); padding:4px; border-radius:6px;">
+              <span style="font-weight:700;">${prod.name}</span>
+            </td>
+            <td style="padding: 16px 0;">$${prod.price}</td>
+            <td style="padding: 16px 0;">
+              <div class="quantity-controls">
+                <button class="qty-btn" onclick="updatePageQty('${prod.id}', -1)">−</button>
+                <span class="qty-val">${item.qty}</span>
+                <button class="qty-btn" onclick="updatePageQty('${prod.id}', 1)">+</button>
+              </div>
+            </td>
+            <td style="padding: 16px 0; font-weight:800;">$${itemTotal.toFixed(2)}</td>
+            <td style="padding: 16px 0;">
+              <button onclick="removeFromCartPage('${prod.id}')" style="background:none; border:none; cursor:pointer; color:var(--text-muted); font-size:16px;">✕</button>
+            </td>
+          </tr>
+        `;
+      }).join('');
+
+      // Math Calculations
+      document.getElementById('summary-subtotal').textContent = `$${subtotal.toFixed(2)}`;
+      
+      let discount = 0;
+      if (isDiscountApplied) {
+        discount = subtotal * 0.20;
+        document.getElementById('discount-row').style.display = 'flex';
+        document.getElementById('summary-discount').textContent = `-$${discount.toFixed(2)}`;
+      } else {
+        document.getElementById('discount-row').style.display = 'none';
+      }
+
+      const shippingThreshold = 99.00;
+      let shipping = 0;
+      const progressFill = document.getElementById('shipping-progress-fill');
+      const progressText = document.getElementById('shipping-progress-text');
+
+      if (subtotal >= shippingThreshold) {
+        shipping = 0;
+        document.getElementById('summary-shipping').textContent = 'FREE';
+        progressFill.style.width = '100%';
+        progressText.textContent = '🎉 Congratulations! You qualify for FREE SHIPPING!';
+      } else {
+        shipping = 9.99;
+        document.getElementById('summary-shipping').textContent = `$${shipping.toFixed(2)}`;
+        const percent = (subtotal / shippingThreshold) * 100;
+        progressFill.style.width = `${percent}%`;
+        progressText.textContent = `Spend $${(shippingThreshold - subtotal).toFixed(2)} more for Free Shipping!`;
+      }
+
+      const tax = (subtotal - discount) * 0.08;
+      document.getElementById('summary-tax').textContent = `$${tax.toFixed(2)}`;
+
+      const total = subtotal - discount + shipping + tax;
+      document.getElementById('summary-total').textContent = `$${total.toFixed(2)}`;
+    }
+
+    function updatePageQty(id, delta) {
+      updateQty(id, delta);
+      renderCartPage();
+    }
+
+    function removeFromCartPage(id) {
+      removeFromCart(id);
+      renderCartPage();
+    }
+
+    function applyCoupon() {
+      const code = document.getElementById('coupon-code').value;
+      if (code === 'NEXUS2026') {
+        isDiscountApplied = true;
+        showToast('Code approved: 20% discount applied!');
+        renderCartPage();
+      } else {
+        showToast('Error: Invalid recovery code.');
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderCartPage();
+    });
+  </script>
+</body>
+</html>

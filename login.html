@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | NEXUS GEAR</title>
+  <meta name="description" content="Access your NEXUS GEAR account dashboard and verify order logs.">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card-glass">
+    
+    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 32px;">
+      <div class="brand-icon">N</div>
+      <div class="brand-text" style="text-align: left;">
+        <div class="brand-name" style="color: #FFF;">NEXUS <span style="color: var(--color-primary);">GEAR</span></div>
+        <div class="brand-tagline">Play Beyond Limits</div>
+      </div>
+    </div>
+
+    <h2 style="font-family: var(--font-secondary); font-size: 20px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px; text-align: center; color: #FFF; letter-spacing: 0.05em;">
+      AUTHENTICATE SESSION
+    </h2>
+
+    <form onsubmit="event.preventDefault(); showToast('Session authenticated! Welcome back.'); setTimeout(() => window.location.href='account.html', 1500);" style="display: flex; flex-direction: column; gap: 16px;">
+      
+      <div class="input-group">
+        <label class="input-label" style="color: rgba(255, 255, 255, 0.7);">EMAIL ADDRESS</label>
+        <input type="email" required placeholder="alex@esports.com" class="input-glass">
+      </div>
+
+      <div class="input-group">
+        <div style="display: flex; justify-content: space-between; align-items: center;">
+          <label class="input-label" style="color: rgba(255, 255, 255, 0.7);">PASSWORD</label>
+          <a href="forgot-password.html" style="font-size: 11px; font-weight: 700; color: var(--color-primary);">FORGOT?</a>
+        </div>
+        <input type="password" required placeholder="••••••••" class="input-glass">
+      </div>
+
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.7); cursor: pointer; user-select: none;">
+        <input type="checkbox" style="accent-color: var(--color-primary);"> Keep me logged in
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">
+        LOGIN SESSION ⚡
+      </button>
+    </form>
+
+    <div style="margin-top: 24px;">
+      <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 16px;">
+        <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1);"></div>
+        <span style="font-size: 11px; font-weight: 700; color: rgba(255, 255, 255, 0.4);">OR CONNECT VIA</span>
+        <div style="flex: 1; height: 1px; background: rgba(255, 255, 255, 0.1);"></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px;">
+        <button class="auth-social-btn" onclick="showToast('Connecting Discord...');">Discord</button>
+        <button class="auth-social-btn" onclick="showToast('Connecting Steam...');">Steam</button>
+      </div>
+    </div>
+
+    <div style="text-align: center; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.6); margin-top: 32px;">
+      New player? <a href="register.html" style="color: var(--color-primary); font-weight: 800;">REGISTER CHARACTER</a>
+    </div>
+
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="components.js"></script>
+</body>
+</html>

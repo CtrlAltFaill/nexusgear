@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NEXUS GEAR | Play Beyond Limits - High Performance Gaming Accessories</title>
+  <meta name="description" content="Premium gaming accessories crafted for performance, built for gamers. Explore keyboards, mice, headsets, and controllers at NEXUS GEAR.">
+  
+  <link rel="stylesheet" href="index.css">
+  <style>
+    /* Premium Page-Specific Home Customizations */
+    
+    /* Dynamic Sticky Header scroll state */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #FFFFFF;
+      transition: padding 0.3s cubic-bezier(0.4, 0, 0.2, 1), box-shadow 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .site-header.scrolled {
+      padding-top: 8px;
+      padding-bottom: 8px;
+      box-shadow: 0 4px 24px rgba(10, 10, 12, 0.08);
+    }
+
+    /* Mini Cart Dropdown Styles */
+    .cart-nav-wrapper {
+      position: relative;
+      display: inline-block;
+    }
+    .cart-nav-wrapper:hover .mini-cart-dropdown {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+    .mini-cart-dropdown {
+      position: absolute;
+      top: 100%;
+      right: 0;
+      width: 320px;
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 12px;
+      box-shadow: 0 8px 32px rgba(10, 10, 12, 0.15);
+      padding: 16px;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(10px);
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      z-index: 1000;
+    }
+    .mini-cart-footer {
+      border-top: 1px solid rgba(0, 0, 0, 0.08);
+      padding-top: 12px;
+      margin-top: 12px;
+    }
+    .mini-cart-subtotal {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #141416;
+    }
+
+
+
+    /* Product Cards drop shadows overrides */
+    .card-product-img-wrapper {
+      height: 196px;
+    }
+    .card-product-img {
+      filter: drop-shadow(0 8px 12px rgba(10, 10, 12, 0.06));
+      transition: transform 0.3s ease, filter 0.3s ease;
+    }
+    .card-product:hover .card-product-img {
+      transform: scale(1.05);
+      filter: drop-shadow(0 12px 20px rgba(10, 10, 12, 0.12));
+    }
+
+    /* Parallax Promotional Volcanic Banner styling */
+    .promo-parallax-wrapper {
+      transition: transform 0.5s ease;
+    }
+    .promo-parallax-wrapper:hover {
+      transform: translateY(-2px);
+    }
+    .btn-promo-glow {
+      box-shadow: 0 4px 18px rgba(255, 30, 39, 0.4);
+      transition: box-shadow 0.3s ease, transform 0.3s ease;
+    }
+    .btn-promo-glow:hover {
+      box-shadow: 0 6px 24px rgba(255, 30, 39, 0.6);
+      transform: translateY(-1px);
+    }
+
+    /* Brand Logos Grayscale Strip */
+    .brand-logos-container {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 16px;
+      margin-top: 24px;
+    }
+    .brand-logo-item {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.05);
+      border-radius: 12px;
+      padding: 20px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-family: var(--font-secondary);
+      font-size: 15px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #94A3B8;
+      filter: grayscale(1);
+      opacity: 0.7;
+      transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+    }
+    .brand-logo-item:hover {
+      filter: grayscale(0);
+      opacity: 1;
+      color: var(--hover-color, var(--color-primary));
+      border-color: rgba(255, 30, 39, 0.1);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Clickable Article Card styling */
+    .card-article {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .card-article:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(10, 10, 12, 0.08);
+    }
+    .card-article-img-wrapper {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      overflow: hidden;
+    }
+    .card-article-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .card-article:hover .card-article-img {
+      transform: scale(1.08);
+    }
+    
+    /* Why Choose Feature Cards */
+    .why-choose-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px;
+      text-align: left;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .why-choose-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 30, 39, 0.15);
+      box-shadow: 0 12px 24px rgba(10, 10, 12, 0.05);
+    }
+    
+    /* Testimonial Cards */
+    .testimonial-card {
+      background: #FFFFFF;
+      border: 1px solid var(--border-light);
+      border-radius: 16px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+    .testimonial-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 30, 39, 0.15);
+      box-shadow: 0 12px 24px rgba(10, 10, 12, 0.05);
+    }
+
+    /* Newsletter Pattern Background */
+    .newsletter-premium-box {
+      background-color: var(--bg-dark);
+      background-image: 
+        radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.02) 0%, transparent 20%),
+        radial-gradient(circle at 90% 80%, rgba(255, 30, 39, 0.02) 0%, transparent 20%);
+      border-radius: var(--radius-card);
+      padding: 56px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border: 1px solid var(--border-dark);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    /* Load Animations */
+    .animate-hero-fade {
+      opacity: 0;
+      animation: heroFadeIn 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+    @keyframes heroFadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- TOP ANNOUNCEMENT BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>🚀 FREE EXPRESS SHIPPING ON ORDERS OVER $99 | USE CODE: NEXUS2026</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html" style="color: var(--text-white-muted);">Login / Register</a>
+        <a href="contact.html" style="color: var(--text-white-muted);">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY SITE HEADER / NAVIGATION BAR -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      
+      <!-- BRAND LOGO -->
+      <a href="index.html" class="brand-logo" title="NEXUS GEAR Homepage">
+        <div class="brand-icon">N</div>
+        <div class="brand-text">
+          <div class="brand-name">NEXUS <span>GEAR</span></div>
+          <div class="brand-tagline">Play Beyond Limits</div>
+        </div>
+      </a>
+
+      <!-- NAVIGATION LINKS -->
+      <nav class="nav-links" aria-label="Main Navigation">
+        <div class="nav-item"><a href="index.html" class="nav-link active">Home</a></div>
+        <div class="nav-item"><a href="categories.html" class="nav-link">Categories</a></div>
+        <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link">Contact</a></div>
+        <div class="nav-item"><a href="account.html" class="nav-link">Account</a></div>
+      </nav>
+
+      <!-- ACTION UTILITIES -->
+      <div class="nav-actions">
+        <button class="action-btn" onclick="openDrawer('search-modal')" title="Search Products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('wishlist-drawer')" title="View Wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-badge">2</span>
+        </button>
+
+        <!-- CART ICON WRAPPED WITH MINI HOVER DROPDOWN -->
+        <div class="cart-nav-wrapper">
+          <button class="action-btn" onclick="openDrawer('cart-drawer')" title="View Shopping Cart">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1"></circle>
+              <circle cx="20" cy="21" r="1"></circle>
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+            </svg>
+            <span class="badge-count" id="cart-badge">1</span>
+          </button>
+          
+          <div class="mini-cart-dropdown">
+            <div id="mini-cart-items-list">
+              <!-- Dynamically populated via components.js -->
+            </div>
+            <div class="mini-cart-footer">
+              <div class="mini-cart-subtotal">
+                <span>Subtotal:</span>
+                <span id="mini-cart-subtotal-val">$0.00</span>
+              </div>
+              <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px;">
+                <a href="cart.html" class="btn btn-ghost btn-sm" style="font-size: 11px; padding: 8px 12px; text-align: center; border-radius: 6px; border: 1px solid var(--border-light); font-weight: bold; color: var(--text-main); text-decoration: none;">VIEW CART</a>
+                <a href="checkout.html" class="btn btn-primary btn-sm" style="font-size: 11px; padding: 8px 12px; text-align: center; border-radius: 6px; font-weight: bold; color: #FFF; text-decoration: none;">CHECKOUT</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO BANNER SECTION -->
+  <section class="hero-section" style="background: linear-gradient(90deg, rgba(10, 10, 12, 0.85) 0%, rgba(10, 10, 12, 0.5) 35%, rgba(10, 10, 12, 0) 60%), url('images/hero_main_banner.png') center/cover no-repeat; padding: 60px 0; overflow: hidden; position: relative; z-index: 1;">
+    <div class="container animate-hero-fade" style="display: flex; align-items: center; justify-content: space-between; gap: 40px; min-height: 480px; position: relative; z-index: 2;">
+      
+      <!-- HERO TEXT COLUMN -->
+      <div style="max-width: 540px;">
+        <div style="font-family: var(--font-secondary); font-size: 14px; font-weight: 800; color: var(--color-primary); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 12px;">
+          PLAY BEYOND LIMITS
+        </div>
+        <h1 class="h1" style="margin-bottom: 16px; color: #FFFFFF;">
+          NEXUS <span style="color: var(--color-primary);">GEAR</span>
+        </h1>
+        <p style="font-size: 18px; color: rgba(255, 255, 255, 0.7); margin-bottom: 32px; line-height: 1.6;">
+          Premium gaming accessories crafted for performance, built for gamers. Dominate every match with absolute precision.
+        </p>
+        <div style="display: flex; gap: 16px; flex-wrap: wrap;">
+          <a href="shop.html" class="btn btn-primary btn-lg">SHOP NOW</a>
+          <a href="categories.html" class="btn btn-ghost btn-lg" style="border-color: rgba(255, 255, 255, 0.3); color: #FFFFFF;">EXPLORE COLLECTION</a>
+        </div>
+      </div>
+
+      <!-- SPACER COLUMN -->
+      <div style="flex: 1; display: flex; justify-content: center; position: relative; min-height: 480px;">
+        <!-- Spacer keeping layout format intact while letting the full-sized background show on the right -->
+      </div>
+
+    </div>
+  </section>
+
+  <!-- GAMING CATEGORIES (4 COLUMN LAYOUT PREVIEW) -->
+  <section class="container" style="margin-top: 64px; margin-bottom: 64px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h2 class="h2">GAMING CATEGORIES</h2>
+      <a href="categories.html" class="article-link" style="font-size: 13px;">BROWSE ALL CATEGORIES →</a>
+    </div>
+
+    <div class="grid grid-cols-4" style="gap: 20px;">
+      <a href="shop.html?category=keyboards" class="card-category">
+        <img src="images/cat_keyboard_banner.png" alt="Gaming Keyboards" class="card-category-img" loading="lazy">
+        <div class="card-category-title">GAMING KEYBOARDS</div>
+      </a>
+
+      <a href="shop.html?category=mice" class="card-category">
+        <img src="images/cat_mice_banner.png" alt="Gaming Mouse" class="card-category-img" loading="lazy">
+        <div class="card-category-title">GAMING MOUSE</div>
+      </a>
+
+      <a href="shop.html?category=controllers" class="card-category">
+        <img src="images/cat_controller_banner.png" alt="Controllers" class="card-category-img" loading="lazy">
+        <div class="card-category-title">CONTROLLERS</div>
+      </a>
+
+      <a href="shop.html?category=headsets" class="card-category">
+        <img src="images/cat_headset_banner.png" alt="Gaming Headsets" class="card-category-img" loading="lazy">
+        <div class="card-category-title">GAMING HEADSETS</div>
+      </a>
+    </div>
+  </section>
+
+  <!-- FEATURED PRODUCTS SECTION (4 PRODUCTS SPECIFIED) -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h2 class="h2">FEATURED PRODUCTS</h2>
+      <a href="shop.html" class="btn btn-ghost btn-sm">VIEW ALL PRODUCTS</a>
+    </div>
+
+    <div class="grid grid-cols-4" id="featured-products-grid" style="gap: 20px;">
+      <!-- Loaded dynamically via inline JS script -->
+    </div>
+  </section>
+
+  <!-- PROMOTIONAL BANNER SECTION -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div class="promo-parallax-wrapper" style="background: linear-gradient(90deg, rgba(10, 10, 12, 0.95) 0%, rgba(10, 10, 12, 0.65) 45%, rgba(10, 10, 12, 0) 80%), url('images/promotional_volcanic_banner.jpg') center/cover no-repeat; border-radius: var(--radius-card); padding: 56px; display: flex; align-items: center; justify-content: space-between; border: 1px solid var(--border-dark); overflow: hidden; min-height: 380px; position: relative;">
+      <div style="max-width: 500px; color: #FFF; position: relative; z-index: 2;">
+        <h2 class="h2" style="font-size: 42px; color: #FFF; margin-bottom: 16px; line-height: 1.2; font-weight: 900;">
+          PRECISION MEETS PERFORMANCE
+        </h2>
+        <p style="color: rgba(255, 255, 255, 0.85); font-size: 16px; margin-bottom: 28px; line-height: 1.6;">
+          Engineered for speed, accuracy and control. Dominate every competitive match with Nexus Gear technology.
+        </p>
+        <a href="shop.html" class="btn btn-primary btn-lg btn-promo-glow">SHOP NOW →</a>
+      </div>
+      <div style="flex: 1; min-height: 240px;">
+        <!-- Spacer keeping layout format intact -->
+      </div>
+    </div>
+  </section>
+
+  <!-- NEW ARRIVALS -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h2 class="h2">NEW ARRIVALS</h2>
+      <a href="shop.html" class="article-link" style="font-size: 13px;">VIEW CATALOG →</a>
+    </div>
+
+    <div class="grid grid-cols-4" id="new-arrivals-grid" style="gap: 20px;">
+      <!-- Dynamic New Arrivals Cards -->
+    </div>
+  </section>
+
+  <!-- FEATURED BRANDS SECTION -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div style="font-family: var(--font-secondary); font-size: 13px; font-weight: 800; letter-spacing: 0.1em; color: var(--text-muted); text-transform: uppercase; margin-bottom: 20px; text-align: center;">
+      TRUSTED BY GAMERS. POWERED BY BRANDS.
+    </div>
+
+    <div class="brand-logos-container">
+      <div class="brand-logo-item">logitech G</div>
+      <div class="brand-logo-item">CORSAIR</div>
+      <div class="brand-logo-item" style="--hover-color: #10B981;">RAZER</div>
+      <div class="brand-logo-item">steelseries</div>
+      <div class="brand-logo-item" style="--hover-color: #EF4444;">msi</div>
+      <div class="brand-logo-item">ASUS</div>
+      <div class="brand-logo-item" style="--hover-color: #3B82F6;">HYPERX</div>
+    </div>
+  </section>
+
+  <!-- CUSTOMER TESTIMONIALS -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2 class="h2" style="font-size: 28px;">WHAT PLAYERS SAY</h2>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Real feedback from verified competitive eSports professionals</p>
+    </div>
+    <div class="testimonials-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px;">
+      <div class="testimonial-card">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--color-primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">TL</div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-weight: 800; font-size: 14.5px; color: var(--text-main);">Tyson L.</span>
+                <span style="background-color: rgba(30, 255, 150, 0.1); color: var(--color-accent-green); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">✓ Verified</span>
+              </div>
+              <span class="stars" style="color: var(--color-accent-gold); font-size: 12px; margin-top: 2px; display: block;">★★★★★</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin: 0; font-style: italic;">
+          "The sensor response rate on the mouse is absolute perfection. Zero latency and fits my hand perfectly for claw grip."
+        </p>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--color-primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">SK</div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-weight: 800; font-size: 14.5px; color: var(--text-main);">Sarah K.</span>
+                <span style="background-color: rgba(30, 255, 150, 0.1); color: var(--color-accent-green); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">✓ Verified</span>
+              </div>
+              <span class="stars" style="color: var(--color-accent-gold); font-size: 12px; margin-top: 2px; display: block;">★★★★★</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin: 0; font-style: italic;">
+          "Extremely comfortable memory cushions on the chair. I sit for 10+ hours during tournament grinds and feel zero fatigue."
+        </p>
+      </div>
+
+      <div class="testimonial-card">
+        <div style="display: flex; align-items: center; justify-content: space-between;">
+          <div style="display: flex; align-items: center; gap: 12px;">
+            <div style="width: 44px; height: 44px; border-radius: 50%; background-color: var(--color-primary); color: #FFF; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 14px;">DB</div>
+            <div>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <span style="font-weight: 800; font-size: 14.5px; color: var(--text-main);">David B.</span>
+                <span style="background-color: rgba(30, 255, 150, 0.1); color: var(--color-accent-green); font-size: 9px; font-weight: 800; padding: 2px 6px; border-radius: 4px; text-transform: uppercase;">✓ Verified</span>
+              </div>
+              <span class="stars" style="color: var(--color-accent-gold); font-size: 12px; margin-top: 2px; display: block;">★★★★★</span>
+            </div>
+          </div>
+        </div>
+        <p style="font-size: 13.5px; color: var(--text-muted); line-height: 1.6; margin: 0; font-style: italic;">
+          "The mechanical keyboard keystrokes feel solid and have excellent acoustic feedback. Compact size leaves plenty of room."
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- LATEST ARTICLES PREVIEW (3 CARDS ONLY) -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 24px;">
+      <h2 class="h2">LATEST ARTICLES</h2>
+      <a href="blog.html" class="btn btn-ghost btn-sm">VIEW ALL ARTICLES</a>
+    </div>
+
+    <div class="grid grid-cols-3" style="gap: 20px;">
+      <a href="blog-details.html?slug=setup-guide" class="card-article">
+        <div class="card-article-img-wrapper">
+          <img src="images/blog_setup_guide.jpg" alt="Gaming Setup" class="card-article-img" loading="lazy">
+        </div>
+        <div class="card-article-content">
+          <div class="article-meta" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="article-tag tag-setup">SETUP</span>
+              <span class="article-date">May 28, 2024</span>
+            </div>
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">⏳ 5 MIN READ</span>
+          </div>
+          <h3 class="article-title" style="font-size: 16px; margin-top: 10px; line-height: 1.4;">Ultimate Gaming Setup Guide for Beginners</h3>
+        </div>
+      </a>
+
+      <a href="blog-details.html?slug=headset-guide" class="card-article">
+        <div class="card-article-img-wrapper">
+          <img src="images/blog_headset_guide.jpg" alt="Gaming Headset" class="card-article-img" loading="lazy">
+        </div>
+        <div class="card-article-content">
+          <div class="article-meta" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="article-tag tag-gear">GEAR</span>
+              <span class="article-date">May 18, 2024</span>
+            </div>
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">⏳ 6 MIN READ</span>
+          </div>
+          <h3 class="article-title" style="font-size: 16px; margin-top: 10px; line-height: 1.4;">How to Choose the Perfect Gaming Headset</h3>
+        </div>
+      </a>
+
+      <a href="blog-details.html?slug=gameplay-tips" class="card-article">
+        <div class="card-article-img-wrapper">
+          <img src="images/blog_aim_tips.jpg" alt="Gaming Controller" class="card-article-img" loading="lazy">
+        </div>
+        <div class="card-article-content">
+          <div class="article-meta" style="display: flex; justify-content: space-between; align-items: center;">
+            <div>
+              <span class="article-tag tag-tips">TIPS</span>
+              <span class="article-date">May 15, 2024</span>
+            </div>
+            <span style="font-size: 11px; color: var(--text-muted); font-weight: 700;">⏳ 4 MIN READ</span>
+          </div>
+          <h3 class="article-title" style="font-size: 16px; margin-top: 10px; line-height: 1.4;">Improve Your Aim and Gameplay with These 7 Tips</h3>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- WHY CHOOSE NEXUS GEAR SECTION -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div style="text-align: center; margin-bottom: 40px;">
+      <h2 class="h2" style="font-size: 28px;">WHY CHOOSE NEXUS GEAR</h2>
+      <p style="color: var(--text-muted); font-size: 14px; margin-top: 6px;">Engineered to give you the ultimate competitive edge</p>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px;">
+      <div class="why-choose-card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="5 3 19 12 5 21 5 3"></polygon></svg>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;">High Performance Gear</h3>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0;">Sub-millisecond latency and high-precision tracking sensors certified for league play.</p>
+      </div>
+      <div class="why-choose-card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;">Premium Build Quality</h3>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0;">Aircraft-grade aluminum plates and double-shot keycaps built to survive millions of cycles.</p>
+      </div>
+      <div class="why-choose-card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"></rect><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"></polygon><circle cx="5.5" cy="18.5" r="2.5"></circle><circle cx="18.5" cy="18.5" r="2.5"></circle></svg>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;">Fast Worldwide Shipping</h3>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0;">Dispatched in 24 hours with free standard express delivery on orders over $99.</p>
+      </div>
+      <div class="why-choose-card">
+        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="var(--color-primary)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        <h3 style="font-size: 16px; font-weight: 800; color: var(--text-main); margin: 0;">Secure Checkout & Warranty</h3>
+        <p style="font-size: 13px; color: var(--text-muted); line-height: 1.5; margin: 0;">Fully encrypted transaction gateways backed by an immediate 2-year factory protection plan.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="container" style="margin-bottom: 64px;">
+    <div class="newsletter-premium-box">
+      <div style="display: flex; align-items: center; gap: 24px;">
+        <div style="width: 56px; height: 56px; border-radius: 12px; border: 1.5px solid var(--border-dark); display: flex; align-items: center; justify-content: center; color: var(--color-primary); background: rgba(255,255,255,0.03);">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+            <polyline points="22,6 12,13 2,6"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h3 class="h3" style="color: #FFF; font-size: 22px; margin-bottom: 6px; font-weight: 900; letter-spacing: 0.02em;">STAY UPDATED</h3>
+          <p style="color: rgba(255,255,255,0.65); font-size: 14.5px; margin: 0;">Subscribe to get the latest offers, new arrivals and gaming news straight to your inbox.</p>
+        </div>
+      </div>
+
+      <form onsubmit="event.preventDefault(); showToast('Subscribed successfully! Welcome to NEXUS GEAR.');" class="input-newsletter-wrapper" style="max-width: 420px; display: flex; gap: 12px; align-items: center;">
+        <div style="position: relative; flex: 1;">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#64748B" stroke-width="2" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%);"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <input type="email" placeholder="Enter your email address" required class="input-newsletter" style="padding-left: 44px; height: 50px; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 8px; color: #FFF; width: 100%; outline: none; transition: border-color 0.3s ease;">
+        </div>
+        <button type="submit" class="btn btn-primary" style="height: 50px; padding: 0 24px; font-weight: 800; border-radius: 8px; box-shadow: 0 4px 12px rgba(255, 30, 39, 0.3); transition: all 0.3s ease;">SUBSCRIBE</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="grid grid-cols-5" style="gap: 32px;">
+        <div>
+          <div class="footer-col-title">SHOP</div>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">Keyboards</a></li>
+            <li><a href="shop.html">Mice</a></li>
+            <li><a href="shop.html">Headsets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">SUPPORT</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">Shipping & Delivery</a></li>
+            <li><a href="contact.html">Returns & Refunds</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">COMPANY</div>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">RESOURCES</div>
+          <ul class="footer-links">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">FOLLOW US</div>
+          <div style="display: flex; gap: 12px;" id="footer-socials">
+            <!-- Populated with SVG social icons via components.js footer logic -->
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2026 NEXUS GEAR. All rights reserved.</div>
+        <div style="display: flex; gap: 16px; font-weight: 700; color: #FFF;">
+          <span>VISA</span> | <span>MASTERCARD</span> | <span>PAYPAL</span> | <span>APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay-backdrop" id="overlay-backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR CART 🛒</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal" style="color: var(--color-primary);">$0.00</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-lg" style="width: 100%; text-align: center;">VIEW CART</a>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR WISHLIST ❤️</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <!-- MODERN FULLSCREEN SEARCH OVERLAY -->
+  <div class="search-modal" id="search-modal">
+    <button class="drawer-close" onclick="closeAllDrawers()" style="position: absolute; top: 32px; right: 32px; color: #FFF; font-size: 28px;">✕</button>
+    <div class="search-modal-container" style="max-width: 760px;">
+      <h3 style="color: #FFF; font-family: var(--font-secondary); font-size: 24px; margin-bottom: 20px; text-transform: uppercase; font-weight: 900; letter-spacing: 0.05em;">SEARCH NEXUS GEAR</h3>
+      <div class="input-search-wrapper" style="margin-bottom: 24px;">
+        <input type="text" placeholder="Search keyboards, headsets, mice..." class="input-control input-search" oninput="handleSearch(this.value)" autofocus style="font-size: 16px; padding: 16px 20px;">
+      </div>
+      
+      <!-- DYNAMIC SEARCH RESULTS LIST -->
+      <div id="search-results"></div>
+
+      <!-- RECENT & TRENDING LINKS OVERLAY (VISIBLE BY DEFAULT) -->
+      <div id="search-quick-links" style="margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 32px;">
+        <div>
+          <h4 style="font-size: 13px; font-weight: 800; color: var(--color-primary); text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.08em;">Recent Searches</h4>
+          <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 12px; font-size: 14px; font-weight: 600;">
+            <li><a href="shop.html?search=basilisk" style="color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 8px;">🔍 Razer Basilisk V3 Pro</a></li>
+            <li><a href="shop.html?search=chair" style="color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 8px;">🔍 Ergonomic Chairs</a></li>
+            <li><a href="shop.html?search=mechanical" style="color: rgba(255,255,255,0.7); text-decoration: none; display: flex; align-items: center; gap: 8px;">🔍 Mechanical Keyboards</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4 style="font-size: 13px; font-weight: 800; color: var(--color-primary); text-transform: uppercase; margin-bottom: 16px; letter-spacing: 0.08em;">Trending Categories</h4>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <a href="shop.html?category=mice" style="background: rgba(255,255,255,0.06); color: #FFF; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: background 0.3s ease;">Gaming Mice</a>
+            <a href="shop.html?category=keyboards" style="background: rgba(255,255,255,0.06); color: #FFF; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: background 0.3s ease;">Keyboards</a>
+            <a href="shop.html?category=controllers" style="background: rgba(255,255,255,0.06); color: #FFF; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: background 0.3s ease;">Controllers</a>
+            <a href="shop.html?category=chairs" style="background: rgba(255,255,255,0.06); color: #FFF; text-decoration: none; padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 700; transition: background 0.3s ease;">Gaming Chairs</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- QUICK VIEW PRODUCT MODAL -->
+  <div class="modal-window" id="quick-view-modal">
+    <button class="modal-close" onclick="closeAllDrawers()">✕</button>
+    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 32px; align-items: center;">
+      <img src="" id="qv-img" alt="Product View" style="width: 100%; height: 260px; object-fit: contain; background: var(--bg-subtle); border-radius: 8px; padding: 16px;">
+      <div>
+        <h3 id="qv-title" style="font-size: 22px; font-weight: 800; margin-bottom: 12px; line-height: 1.3;">Product Title</h3>
+        <div id="qv-price" style="font-size: 20px; font-weight: 900; color: var(--color-primary); margin-bottom: 16px;">$0.00</div>
+        <p id="qv-desc" style="font-size: 14px; color: var(--text-muted); margin-bottom: 24px; line-height: 1.6;">Product details...</p>
+        <button id="qv-add-btn" class="btn btn-primary btn-lg" style="width: 100%;">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="components.js"></script>
+  <script>
+    // Header Scroll height adjustment listener
+    window.addEventListener('scroll', () => {
+      const header = document.getElementById('site-header');
+      if (header) {
+        if (window.scrollY > 50) {
+          header.classList.add('scrolled');
+        } else {
+          header.classList.remove('scrolled');
+        }
+      }
+    });
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const featGrid = document.getElementById('featured-products-grid');
+      const newGrid = document.getElementById('new-arrivals-grid');
+
+      if (featGrid) {
+        // Query exactly one product from each required category
+        const chair = PRODUCTS_DATA.find(p => p.category === 'chairs');
+        const controller = PRODUCTS_DATA.find(p => p.category === 'controllers');
+        const mouse = PRODUCTS_DATA.find(p => p.category === 'mice');
+        const keyboard = PRODUCTS_DATA.find(p => p.category === 'keyboards');
+        const featured = [chair, controller, mouse, keyboard].filter(Boolean);
+        featGrid.innerHTML = featured.map(renderProductCard).join('');
+      }
+      if (newGrid) {
+        newGrid.innerHTML = PRODUCTS_DATA.slice(4, 8).map(renderProductCard).join('');
+      }
+    });
+  </script>
+</body>
+</html>

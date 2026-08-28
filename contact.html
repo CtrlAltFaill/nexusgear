@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact Us | NEXUS GEAR</title>
+  <meta name="description" content="Get in touch with NEXUS GEAR player support, track orders, or query custom keyboard warranties.">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body>
+
+  <!-- TOP BAR -->
+  <div class="top-bar">
+    <div class="container top-bar-content">
+      <span>🚀 FREE EXPRESS SHIPPING ON ORDERS OVER $99 | USE CODE: NEXUS2026</span>
+      <div style="display: flex; gap: 16px;">
+        <a href="login.html" style="color: var(--text-white-muted);">Login / Register</a>
+        <a href="contact.html" style="color: var(--text-white-muted);">Support</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-container">
+      
+      <a href="index.html" class="brand-logo" title="NEXUS GEAR Homepage">
+        <div class="brand-icon">N</div>
+        <div class="brand-text">
+          <div class="brand-name">NEXUS <span>GEAR</span></div>
+          <div class="brand-tagline">Play Beyond Limits</div>
+        </div>
+      </a>
+
+      <nav class="nav-links">
+        <div class="nav-item"><a href="index.html" class="nav-link">Home</a></div>
+        <div class="nav-item"><a href="categories.html" class="nav-link">Categories</a></div>
+        <div class="nav-item"><a href="shop.html" class="nav-link">Shop</a></div>
+        <div class="nav-item"><a href="about.html" class="nav-link">About Us</a></div>
+        <div class="nav-item"><a href="blog.html" class="nav-link">Blog</a></div>
+        <div class="nav-item"><a href="contact.html" class="nav-link active">Contact</a></div>
+        <div class="nav-item"><a href="account.html" class="nav-link">Account</a></div>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="action-btn" onclick="openDrawer('search-modal')" title="Search Products">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('wishlist-drawer')" title="View Wishlist">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+          </svg>
+          <span class="badge-count" id="wishlist-badge">2</span>
+        </button>
+
+        <button class="action-btn" onclick="openDrawer('cart-drawer')" title="View Cart">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="9" cy="21" r="1"></circle>
+            <circle cx="20" cy="21" r="1"></circle>
+            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+          </svg>
+          <span class="badge-count" id="cart-badge">1</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section style="background: radial-gradient(circle at 80% 50%, rgba(255, 30, 39, 0.1) 0%, rgba(10, 10, 12, 0.98) 70%), #0A0A0C; padding: 48px 0; color: #FFF; border-bottom: 1px solid var(--border-dark);">
+    <div class="container">
+      <nav class="breadcrumb" style="color: var(--text-white-muted);">
+        <a href="index.html" style="color: var(--text-white-muted);">HOME</a>
+        <span class="breadcrumb-separator">/</span>
+        <span class="breadcrumb-current" style="color: var(--color-primary);">CONTACT</span>
+      </nav>
+
+      <h1 class="h1" style="font-size: 38px; color: #FFF; margin-bottom: 8px;">GET IN TOUCH</h1>
+      <p style="color: var(--text-white-muted); font-size: 15px; max-width: 600px;">
+        Connect with our player support desk. Active response times average 2 hours or less.
+      </p>
+    </div>
+  </section>
+
+  <!-- LAYOUT -->
+  <main class="container" style="margin-top: 48px; margin-bottom: 64px;">
+    <div style="display: grid; grid-template-columns: 1fr 360px; gap: 40px;">
+      
+      <!-- FORM -->
+      <div style="background-color: var(--bg-main); border: 1px solid var(--border-light); border-radius: var(--radius-card); padding: 32px; box-shadow: var(--shadow-card);">
+        <h3 class="h3" style="margin-bottom: 20px;">SEND SUPPORT REQUEST</h3>
+        
+        <form onsubmit="event.preventDefault(); showToast('📩 Support request sent! Check email shortly.');" style="display: flex; flex-direction: column; gap: 16px;">
+          <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 16px;">
+            <input type="text" required placeholder="First Name *" class="input-control">
+            <input type="text" required placeholder="Last Name *" class="input-control">
+          </div>
+          <input type="email" required placeholder="Email Address *" class="input-control">
+          <textarea required placeholder="Message details..." class="input-control" style="min-height: 120px;"></textarea>
+          <button type="submit" class="btn btn-primary btn-lg">SUBMIT MESSAGE</button>
+        </form>
+      </div>
+
+      <!-- SIDEBAR INFO -->
+      <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div style="background-color: var(--bg-dark); color:#FFF; border-radius: var(--radius-card); padding: 24px;">
+          <h4 style="color:#FFF; font-family: var(--font-secondary); font-size: 16px; margin-bottom: 12px;">HEADQUARTERS</h4>
+          <p style="font-size: 13.5px; color: var(--text-white-muted); line-height: 1.6;">
+            📍 124 Esports Blvd, Suite 400<br>
+            Los Angeles, CA 90015<br><br>
+            📞 +1 (800) 555-NEXUS<br>
+            ✉️ support@nexusgear.com
+          </p>
+        </div>
+
+        <div style="background-color: var(--bg-subtle); border: 1px solid var(--border-light); border-radius: var(--radius-card); padding: 24px; text-align: center;">
+          <h4 style="font-family: var(--font-secondary); font-size: 15px; margin-bottom: 8px;">NEED QUICK HELP?</h4>
+          <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">Read our instant shipping, payments and warranty answers.</p>
+          <a href="faq.html" class="btn btn-secondary btn-sm" style="width: 100%;">VIEW FULL FAQ</a>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- MAP VIEWPORT -->
+    <div style="margin-top: 48px; height: 320px; border-radius: var(--radius-card); overflow: hidden; border: 1.5px solid var(--border-light);">
+      <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3305.738965633469!2d-118.26738738478498!3d34.037706380609355!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80c2c7c76a91176b%3A0x5e2b0a34b2bbdfbc!2sLos%20Angeles%20Convention%20Center!5e0!3m2!1sen!2sus!4v1684345678901!5m2!1sen!2sus" width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="footer">
+    <div class="container">
+      <div class="grid grid-cols-5" style="gap: 32px;">
+        <div>
+          <div class="footer-col-title">SHOP</div>
+          <ul class="footer-links">
+            <li><a href="shop.html">All Products</a></li>
+            <li><a href="shop.html">Keyboards</a></li>
+            <li><a href="shop.html">Mice</a></li>
+            <li><a href="shop.html">Headsets</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">SUPPORT</div>
+          <ul class="footer-links">
+            <li><a href="contact.html">Shipping & Delivery</a></li>
+            <li><a href="contact.html">Returns & Refunds</a></li>
+            <li><a href="faq.html">FAQ Help</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">COMPANY</div>
+          <ul class="footer-links">
+            <li><a href="about.html">About Us</a></li>
+            <li><a href="about.html">Careers</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">RESOURCES</div>
+          <ul class="footer-links">
+            <li><a href="blog.html">Blog</a></li>
+            <li><a href="faq.html">Frequently Asked Questions</a></li>
+          </ul>
+        </div>
+        <div>
+          <div class="footer-col-title">FOLLOW US</div>
+          <div style="display: flex; gap: 12px;">
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Facebook"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg></a>
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Twitter / X"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path></svg></a>
+            <a href="#" class="action-btn" style="background: var(--bg-dark-surface); color: #FFF;" title="Instagram"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg></a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div>© 2024 NEXUS GEAR. All rights reserved.</div>
+        <div style="display: flex; gap: 16px; font-weight: 700; color: #FFF;">
+          <span>VISA</span> | <span>MASTERCARD</span> | <span>PAYPAL</span> | <span>APPLE PAY</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="overlay-backdrop" id="overlay-backdrop" onclick="closeAllDrawers()"></div>
+
+  <!-- CART DRAWER -->
+  <aside class="drawer" id="cart-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR CART 🛒</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="cart-drawer-body"></div>
+    <div class="drawer-footer">
+      <div style="display: flex; justify-content: space-between; font-weight: 800; font-size: 16px; margin-bottom: 16px;">
+        <span>Subtotal:</span>
+        <span id="cart-subtotal" style="color: var(--color-primary);">$0.00</span>
+      </div>
+      <a href="cart.html" class="btn btn-primary btn-lg" style="width: 100%; text-align: center;">VIEW CART</a>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlist-drawer">
+    <div class="drawer-header">
+      <div class="drawer-title">YOUR WISHLIST ❤️</div>
+      <button class="drawer-close" onclick="closeAllDrawers()">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlist-drawer-body"></div>
+  </aside>
+
+  <script src="components.js"></script>
+</body>
+</html>

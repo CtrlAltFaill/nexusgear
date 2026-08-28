@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register | NEXUS GEAR</title>
+  <meta name="description" content="Create a player profile to earn member loyalty discounts and track hardware shipping updates.">
+  
+  <link rel="stylesheet" href="index.css">
+</head>
+<body class="auth-body">
+
+  <div class="auth-card-glass">
+    
+    <div style="display: flex; align-items: center; justify-content: center; gap: 12px; margin-bottom: 32px;">
+      <div class="brand-icon">N</div>
+      <div class="brand-text" style="text-align: left;">
+        <div class="brand-name" style="color: #FFF;">NEXUS <span style="color: var(--color-primary);">GEAR</span></div>
+        <div class="brand-tagline">Play Beyond Limits</div>
+      </div>
+    </div>
+
+    <h2 style="font-family: var(--font-secondary); font-size: 20px; font-weight: 800; text-transform: uppercase; margin-bottom: 24px; text-align: center; color: #FFF; letter-spacing: 0.05em;">
+      REGISTER PLAYER
+    </h2>
+
+    <form onsubmit="event.preventDefault(); showToast('Account created successfully! Redirecting...'); setTimeout(() => window.location.href='account.html', 1500);" style="display: flex; flex-direction: column; gap: 16px;">
+      
+      <div class="input-group">
+        <label class="input-label" style="color: rgba(255, 255, 255, 0.7);">GAMERTAG / USERNAME</label>
+        <input type="text" required placeholder="GamerPro" class="input-glass">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" style="color: rgba(255, 255, 255, 0.7);">EMAIL ADDRESS</label>
+        <input type="email" required placeholder="alex@esports.com" class="input-glass">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" style="color: rgba(255, 255, 255, 0.7);">PASSWORD</label>
+        <input type="password" required placeholder="••••••••" class="input-glass">
+      </div>
+
+      <div class="input-group">
+        <label class="input-label" style="color: rgba(255, 255, 255, 0.7);">CONFIRM PASSWORD</label>
+        <input type="password" required placeholder="••••••••" class="input-glass">
+      </div>
+
+      <label style="display: flex; align-items: center; gap: 8px; font-size: 12px; font-weight: 600; color: rgba(255, 255, 255, 0.7); cursor: pointer; user-select: none;">
+        <input type="checkbox" required style="accent-color: var(--color-primary);"> I agree to Terms & Conditions
+      </label>
+
+      <button type="submit" class="btn btn-primary btn-lg" style="width: 100%; margin-top: 8px;">
+        CREATE PROFILE 🎮
+      </button>
+    </form>
+
+    <div style="text-align: center; font-size: 13px; font-weight: 600; color: rgba(255, 255, 255, 0.6); margin-top: 28px;">
+      Already registered? <a href="login.html" style="color: var(--color-primary); font-weight: 800;">LOGIN SESSION</a>
+    </div>
+
+  </div>
+
+  <div id="toast-container" class="toast-container"></div>
+  <script src="components.js"></script>
+</body>
+</html>
